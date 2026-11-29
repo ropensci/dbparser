@@ -47,7 +47,7 @@ CETTPolyGeneralInfoParser <-
             signal_regions = xmlValue(p[["signal-regions"]]),
             theoretical_pi = xmlValue(p[["theoretical-pi"]]),
             molecular_weight = xmlValue(p[["molecular-weight"]]),
-            chromosome_location = xmlValue(p[["chromosome_location"]]),
+            chromosome_location = xmlValue(p[["chromosome-location"]]),
             organism = xmlValue(p[["organism"]]),
             organism_ncbi_taxonomy_id = xmlGetAttr(p[["organism"]],
                                                    name = "ncbi-taxonomy-id"),
