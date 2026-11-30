@@ -52,6 +52,7 @@ articles:
   navbar: "Release notes"
   contents:
   - dbparser_2_2
+  - articles/migrating_from_1x
 
 reference:
 - title: "Drugs Databases Parser"

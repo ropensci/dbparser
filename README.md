@@ -133,6 +133,12 @@ source’s release, licence and file hashes. The tables and columns each
 parser returns are listed in [dvobject structures by
 parser](https://docs.ropensci.org/dbparser/articles/dvobject_structures.html).
 
+Coming from dbparser 1.x? DrugBank column names changed in 2.x (for
+example, `cett$targets$general_information` has `target_id` and
+`drugbank_id` where 1.x had `id` and `parent_key`); every renamed column
+is listed in [Migrating from
+1.x](https://docs.ropensci.org/dbparser/articles/migrating_from_1x.html).
+
 ## Use dbparser from Claude
 
 [dbparser.mcp](https://github.com/interstellar-egypt/dbparser.mcp) lets
@@ -158,8 +164,12 @@ which also offers:
   release-to-release comparison and validation reports.
 - **Services:** data integration, custom sources, analysis apps and
   training for life-science teams.
-- **DrugVerse Scope:** one sourced evidence page for any drug or target,
-  built on dbparser.
+
+> **Try DrugVerse Scope.** Built on dbparser by the same team: one page
+> per drug or gene, with its mechanism, where it is approved (Health
+> Canada, FDA), its indications and safety signals, and the source and
+> version on every section. Free Community account:
+> <https://interstellar-egypt.com/signup> · Research use only.
 
 Questions or early access: <info@interstellar-egypt.com>
 
@@ -178,6 +188,13 @@ Questions or early access: <info@interstellar-egypt.com>
 | Validation reports |  | ✓ |
 | DrugVerse Scope integration |  | ✓ |
 | Setup help and priority support |  | ✓ |
+
+**Stay updated**
+
+- Releases: on GitHub, Watch → Custom → Releases.
+- Announcements and questions:
+  <https://github.com/ropensci/dbparser/discussions>
+- Interstellar: <https://interstellar-egypt.com>
 
 ## Used in published research
 

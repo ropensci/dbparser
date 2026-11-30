@@ -15,6 +15,13 @@ AbstractParser <- R6::R6Class(
       },
       parse = function() {
         parsed_tbl        <- private$parse_record()
+        if (NROW(parsed_tbl) == 0) {
+          # no record has this node: keep the table's columns, zero rows
+          empty_tbl <- empty_drugbank_table(private$tibble_name)
+          if (!is.null(empty_tbl)) {
+            return(empty_tbl)
+          }
+        }
         parsed_tbl        <- as_tibble(parsed_tbl)
         names(parsed_tbl) <- gsub(pattern     = "-",
                                   replacement = "_",

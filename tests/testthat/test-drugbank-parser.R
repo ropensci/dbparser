@@ -238,8 +238,12 @@ test_that(
     expect_equal(length(dvobj$result$references), 2)
     expect_equal(names(dvobj$result$references),
                  c("carriers", "transporters"))
-    expect_equal(dim(dvobj$result$references$carriers$books), c(0, 0))
-    expect_equal(dim(dvobj$result$references$transporters$books), c(0, 0))
+    expect_equal(dim(dvobj$result$references$carriers$books), c(0, 4))
+    expect_equal(names(dvobj$result$references$carriers$books),
+                 c("ref_id", "isbn", "citation", "carrier_id"))
+    expect_equal(dim(dvobj$result$references$transporters$books), c(0, 4))
+    expect_equal(names(dvobj$result$references$transporters$books),
+                 c("ref_id", "isbn", "citation", "transporter_id"))
   }
 )
 
@@ -270,6 +274,144 @@ test_that(
     enzyme_poly <- dvobj$result$cett$enzymes$polypeptides$general_information
     expect_equal(target_poly$chromosome_location, "11")
     expect_equal(enzyme_poly$chromosome_location, "17")
+  }
+)
+
+
+test_that(
+  desc = "parse DrugBank DB - absent nodes give typed zero-row tibbles",
+  code = {
+    # drugbank_record.xml has no salts, SNP effects or carriers
+    dvobj <- q_parser(system.file("extdata",
+                                  "drugbank_record.xml",
+                                  package = "dbparser"),
+                      drug_options = c("snp_effects", "ahfs_codes"),
+                      parse_salts  = TRUE,
+                      cett_options = c("carriers"))
+    salts <- dvobj$result$salts
+    expect_s3_class(salts, "tbl_df")
+    expect_equal(nrow(salts), 0)
+    expect_equal(names(salts),
+                 c("db_salt_id", "name", "unii", "cas_number", "inchikey",
+                   "average_mass", "monoisotopic_mass", "smiles", "inchi",
+                   "formula", "drugbank_id"))
+    expect_true(all(vapply(salts, is.character, logical(1))))
+
+    expect_equal(dim(dvobj$result$drugs$snp_effects), c(0, 9))
+    expect_equal(names(dvobj$result$drugs$ahfs_codes),
+                 c("ahfs_code", "drugbank_id"))
+
+    carriers <- dvobj$result$cett$carriers
+    expect_equal(names(carriers$general_information),
+                 c("carrier_id", "name", "organism", "known_action",
+                   "position", "drugbank_id"))
+    expect_equal(nrow(carriers$general_information), 0)
+    expect_equal(names(carriers$actions),
+                 c("action", "carrier_id", "drugbank_id"))
+    expect_equal(names(carriers$polypeptides$synonyms),
+                 c("synonym", "carrier_id"))
+    expect_equal(ncol(carriers$polypeptides$general_information), 21)
+  }
+)
+
+
+test_that(
+  desc = "parse DrugBank DB - no table is 0 x 0, columns match the registry",
+  code = {
+    tables <- function(x, path = "") {
+      if (is.data.frame(x)) {
+        return(stats::setNames(list(x), path))
+      }
+      unlist(lapply(names(x), function(n) tables(x[[n]], paste0(path, "$", n))),
+             recursive = FALSE)
+    }
+    parsed <- list()
+    for (record in c("drugbank_record.xml", "drugbank_record_biotech.xml",
+                     "drugbank_record_small_molecule.xml")) {
+      dvobj <- q_parser(system.file("extdata", record, package = "dbparser"),
+                        drug_options       = drug_node_options(),
+                        parse_salts        = TRUE,
+                        parse_products     = TRUE,
+                        references_options = references_node_options(),
+                        cett_options       = cett_nodes_options())$result
+      parsed[[record]] <- tables(unclass(dvobj))
+      for (tbl in parsed[[record]]) {
+        expect_s3_class(tbl, "tbl_df")
+        expect_gt(ncol(tbl), 0)
+      }
+    }
+    # a table empty in one record and filled in another: the filled table's
+    # columns are among the empty table's registered columns
+    paths   <- unique(unlist(lapply(parsed, names)))
+    checked <- 0
+    for (path in paths) {
+      found  <- Filter(Negate(is.null), lapply(parsed, `[[`, path))
+      empty  <- Filter(function(t) nrow(t) == 0, found)
+      filled <- Filter(function(t) nrow(t) > 0, found)
+      if (length(empty) > 0 && length(filled) > 0) {
+        for (tbl in filled) {
+          expect_true(all(names(tbl) %in% names(empty[[1]])), info = path)
+        }
+        checked <- checked + 1
+      }
+    }
+    expect_gt(checked, 10)
+  }
+)
+
+
+test_that(
+  desc = "DrugBank tables match their registered columns",
+  code = {
+    columns <- drugbank_table_columns()
+    expect_false(anyDuplicated(names(columns)) > 0)
+    for (name in names(columns)) {
+      empty <- empty_drugbank_table(name)
+      expect_equal(names(empty), columns[[name]])
+      expect_equal(nrow(empty), 0)
+    }
+    expect_null(empty_drugbank_table("not_a_table"))
+
+    # each node parser, on a record whose nodes are all emptied and on the
+    # sample records: never 0 x 0, and filled columns are within the empty ones
+    src     <- unlist(lapply(list(parse_drug_nodes, parse_references_node,
+                                   parse_cett_node),
+                              function(f) deparse(body(f))))
+    parsers <- regmatches(src, regexpr("(?<=\\]\\] <- )\\w+(?=\\(\\)$)", src,
+                                       perl = TRUE))
+    parsers <- setdiff(c(parsers, "drug_salts", "drug_products"),
+                       c("drug_general_information", "drug_pharmacology",
+                         "drug_classification"))
+    expect_gt(length(parsers), 70)
+
+    record  <- system.file("extdata", "drugbank_record.xml",
+                           package = "dbparser")
+    emptied <- XML::xmlRoot(XML::xmlParse(record))
+    for (drug in XML::xmlChildren(emptied)) {
+      for (node in XML::xmlChildren(drug)) {
+        if (!XML::xmlName(node) %in% c("drugbank-id", "name")) {
+          XML::removeChildren(node, kids = XML::xmlChildren(node))
+        }
+      }
+    }
+    old_root <- pkg_env$root
+    on.exit(pkg_env$root <- old_root, add = TRUE)
+    samples  <- c("drugbank_record.xml", "drugbank_record_biotech.xml",
+                  "drugbank_record_small_molecule.xml")
+    for (parser in parsers) {
+      pkg_env$root <- emptied
+      empty <- suppressMessages(get(parser)())
+      expect_s3_class(empty, "tbl_df")
+      expect_equal(nrow(empty), 0, info = parser)
+      expect_gt(ncol(empty), 0)
+      for (sample in samples) {
+        pkg_env$root <- XML::xmlRoot(suppressMessages(read_drugbank_xml_db(
+          system.file("extdata", sample, package = "dbparser"))))
+        filled <- suppressMessages(get(parser)())
+        expect_true(all(names(filled) %in% names(empty)),
+                    info = paste(parser, sample))
+      }
+    }
   }
 )
 
