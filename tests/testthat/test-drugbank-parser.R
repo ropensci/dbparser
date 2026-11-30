@@ -259,6 +259,20 @@ test_that(
   }
 )
 
+test_that(
+  desc = "parse DrugBank DB - polypeptide chromosome_location is parsed",
+  code = {
+    dvobj <- q_parser(system.file("extdata",
+                                  "drugbank_record_small_molecule.xml",
+                                  package = "dbparser"),
+                      cett_options = c("targets", "enzymes"))
+    target_poly <- dvobj$result$cett$targets$polypeptides$general_information
+    enzyme_poly <- dvobj$result$cett$enzymes$polypeptides$general_information
+    expect_equal(target_poly$chromosome_location, "11")
+    expect_equal(enzyme_poly$chromosome_location, "17")
+  }
+)
+
 
 test_that(
   desc = "parse DrugBank DB - boolean params",
