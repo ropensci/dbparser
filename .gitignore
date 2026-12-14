@@ -32,3 +32,23 @@ doc
 Meta
 /doc/
 /Meta/
+
+# Internal and Claude files: never in the repository (owner, 14 Dec 2026).
+# They stay on disk; tools/check_no_internal.sh refuses them in a commit
+# (install the hooks once per clone: git config core.hooksPath tools/githooks).
+CLAUDE.md
+.claude/
+AGENTS.md
+.cursor*
+*.Rhistory
+.env*
+!.env.example
+**/PLAN.md
+*prompt*.md
+docs/prompts/
+docs/archive/
+docs/releases/
+docs/sessions/
+tools/internal_names.txt
+# announcement drafts and recordings: kept locally
+announce/
