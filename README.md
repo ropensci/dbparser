@@ -155,13 +155,13 @@ is listed in [Migrating from
 
 ## Use dbparser from Claude
 
-[dbparser.mcp](https://github.com/interstellar-egypt/dbparser.mcp) lets
+[dbparser.mcp](https://github.com/interstellar-sci/dbparser.mcp) lets
 Claude Code and Claude Desktop parse and read your local database files
 through dbparser, with each dataset’s source, release and licence in
 every answer. Install:
 
 ``` r
-remotes::install_github("interstellar-egypt/dbparser.mcp")
+remotes::install_github("interstellar-sci/dbparser.mcp")
 ```
 
 ## Commercial support and extensions
@@ -169,7 +169,7 @@ remotes::install_github("interstellar-egypt/dbparser.mcp")
 dbparser is free and open source, and it stays that way: every parser
 for an open database is part of this package.
 
-It is maintained by [Interstellar](https://interstellar-egypt.com),
+It is maintained by [Interstellar](https://interstellar-sci.com),
 which also offers:
 
 - **dbparser Pro:** loads licensed sources (for example DrugBank, under
@@ -183,7 +183,7 @@ which also offers:
 > per drug or gene, with its mechanism, where it is approved (Health
 > Canada, FDA), its indications and safety signals, and the source and
 > version on every section. Free Community account:
-> <https://interstellar-egypt.com/signup> · Research use only.
+> <https://interstellar-sci.com/signup> · Research use only.
 
 Questions or early access: <info@interstellar-egypt.com>
 
@@ -208,7 +208,7 @@ Questions or early access: <info@interstellar-egypt.com>
 - Releases: on GitHub, Watch → Custom → Releases.
 - Announcements and questions:
   <https://github.com/ropensci/dbparser/discussions>
-- Interstellar: <https://interstellar-egypt.com>
+- Interstellar: <https://interstellar-sci.com>
 
 ## Used in published research
 
@@ -258,8 +258,8 @@ View](https://CRAN.R-project.org/view=Epidemiology) and described in our
 
 | Package | Description | Links |
 |----|----|----|
-| [dbdataset](https://interstellar-egypt.github.io/dbdataset/) | Pre-parsed DrugBank datasets ready for analysis | [GitHub](https://github.com/interstellar-egypt/dbdataset) |
-| [covid19dbcand](https://github.com/interstellar-egypt/covid19dbcand) | COVID-19 drug candidate datasets | [GitHub](https://github.com/interstellar-egypt/covid19dbcand) |
+| [dbdataset](https://interstellar-sci.github.io/dbdataset/) | Pre-parsed DrugBank datasets ready for analysis | [GitHub](https://github.com/interstellar-sci/dbdataset) |
+| [covid19dbcand](https://github.com/interstellar-sci/covid19dbcand) | COVID-19 drug candidate datasets | [GitHub](https://github.com/interstellar-sci/covid19dbcand) |
 | [periscope2](https://periscopeapps.org/) | Shiny framework for interactive dashboards | [CRAN](https://cran.r-project.org/package=periscope2) |
 
 ## Citation

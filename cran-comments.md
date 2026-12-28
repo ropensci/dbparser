@@ -1,3 +1,9 @@
+## Maintainer email
+
+The maintainer email changes from mohammed.ali@interstellar-egypt.com to
+mohammed.ali@interstellar-sci.com (the organisation's new domain); the old
+address will confirm.
+
 ## Submission
 
 This is a minor release (2.3.0 -> 2.4.0). It adds two parsers:
@@ -36,6 +42,11 @@ run only when it is installed.
 0 errors | 0 warnings | 1 note
 
 * checking CRAN incoming feasibility ... NOTE
+  New maintainer: Mohammed Ali <mohammed.ali@interstellar-sci.com>
+  Old maintainer(s): Mohammed Ali <mohammed.ali@interstellar-egypt.com>
+
+  The maintainer's email changes, as stated above.
+
   Suggests or Enhances not in mainstream repositories: dbparser.data
   Availability using Additional_repositories specification: see above.
 

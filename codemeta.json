@@ -4,7 +4,7 @@
   "identifier": "dbparser",
   "description": "Parses drug and gene databases from their downloaded files: the 'DrugBank' XML database <https://go.drugbank.com/>, the 'OnSIDES' and 'TWOSIDES' adverse drug event databases, Human Phenotype Ontology ('HPO') gene-phenotype associations, the 'HGNC' gene nomenclature files, Health Canada's Drug Product Database ('DPD') data extract, the 'openFDA' 'Drugs@FDA' and 'NDC' directory downloads, the 'Open Targets Platform' datasets <https://platform.opentargets.org/>, and the 'ChEMBL' 'SQLite' database <https://www.ebi.ac.uk/chembl/>. The parsed tables are returned in an 'R' object called 'dvobject', which records the source release, licence and file hashes.",
   "name": "dbparser: Drugs Databases Parser",
-  "relatedLink": ["https://docs.ropensci.org/dbparser/", "https://interstellar-egypt.com", "https://CRAN.R-project.org/package=dbparser"],
+  "relatedLink": ["https://docs.ropensci.org/dbparser/", "https://interstellar-sci.com", "https://CRAN.R-project.org/package=dbparser"],
   "codeRepository": "https://github.com/ropensci/dbparser",
   "issueTracker": "https://github.com/ropensci/dbparser/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -26,7 +26,7 @@
       "@type": "Person",
       "givenName": "Mohammed",
       "familyName": "Ali",
-      "email": "mohammed.ali@interstellar-egypt.com"
+      "email": "mohammed.ali@interstellar-sci.com"
     },
     {
       "@type": "Person",
@@ -52,7 +52,7 @@
       "@type": "Person",
       "givenName": "Mohammed",
       "familyName": "Ali",
-      "email": "mohammed.ali@interstellar-egypt.com"
+      "email": "mohammed.ali@interstellar-sci.com"
     }
   ],
   "softwareSuggestions": [

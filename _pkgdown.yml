@@ -25,7 +25,7 @@ navbar:
       href: news/index.html
     claude:
       text: Use from Claude
-      href: https://github.com/interstellar-egypt/dbparser.mcp
+      href: https://github.com/interstellar-sci/dbparser.mcp
     github:
       icon: fab fa-github
       href: https://github.com/ropensci/dbparser
