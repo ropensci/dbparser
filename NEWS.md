@@ -1,3 +1,18 @@
+# dbparser 2.4.0
+
+## NEW FEATURES
+
+*   **New parser: `parseOpenTargets()`** reads Open Targets Platform datasets
+    (parquet, one folder per dataset) into a `dvobject`: struct columns are
+    unpacked and each array column becomes a child table keyed to its parent
+    row. Covers the 26.12 drug, mechanism, warning, pharmacovigilance,
+    clinical, disease, target (and the datasets split out of it in 26.09) and
+    GO datasets, listed by `opentargets_datasets()`; `downloadOpenTargets()`
+    fetches them from the Platform's public bucket. Records CC0 1.0 and the
+    Platform's citation in the metadata. Needs `arrow` and `tidyr`
+    (Suggests); its sample data is in the `dbparser.data` package on
+    r-universe (https://interstellar-sci.r-universe.dev).
+
 # dbparser 2.3.1
 
 ## LICENSING

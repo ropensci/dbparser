@@ -59,6 +59,10 @@ reference:
   desc: "Parse public drug databases and converted them into dvobject"
   contents:
    - has_concept("parsers")
+- title: "Open Targets"
+  desc: "Download Open Targets Platform datasets and list the ones parseOpenTargets() reads"
+  contents:
+    - has_concept("opentargets")
 - title: "Utility functions"
   desc: "Different functions to handle dvobject"
   contents:
