@@ -47,8 +47,11 @@ Each dataset is flattened the same way:
     row points to exactly one parent row); the elements' own structs are
     unpacked.
 }
-Values are not changed, renamed or joined across datasets. A child table is
-left out when no row has an element.
+Values are not changed, renamed or joined across datasets. A child table
+holds only real values: a row whose columns other than \code{<dataset>_id}
+are all empty (NA, or an empty array) is dropped, so a record with no
+values for a field, such as a molecule with no trade names, has no rows in
+that child table. A child table is left out when no row has a value.
 
 The release and its date are not in the files: pass them. The Platform
 data are marked CC0 1.0; some integrated sources carry their own terms (the

@@ -85,8 +85,11 @@ downloadOpenTargets <- function(dest_dir,
 #'     row points to exactly one parent row); the elements' own structs are
 #'     unpacked.
 #' }
-#' Values are not changed, renamed or joined across datasets. A child table is
-#' left out when no row has an element.
+#' Values are not changed, renamed or joined across datasets. A child table
+#' holds only real values: a row whose columns other than \code{<dataset>_id}
+#' are all empty (NA, or an empty array) is dropped, so a record with no
+#' values for a field, such as a molecule with no trade names, has no rows in
+#' that child table. A child table is left out when no row has a value.
 #'
 #' The release and its date are not in the files: pass them. The Platform
 #' data are marked CC0 1.0; some integrated sources carry their own terms (the
@@ -185,7 +188,8 @@ parseOpenTargets <- function(data_dir,
 #'
 #' Port of the Open Targets flattener: unpacks struct columns
 #' (\code{<struct>_<field>}) and turns each array column into a child table
-#' \code{<parent_name>_<column>} keyed by \code{<parent_name>_id}.
+#' \code{<parent_name>_<column>} keyed by \code{<parent_name>_id}. Child
+#' rows whose value columns are all empty are dropped.
 #'
 #' @param df data.frame, possibly with struct (data.frame) and list columns
 #' @param parent_name name of the dataset
@@ -212,23 +216,9 @@ ot_flatten <- function(df, parent_name, id_col = "id") {
   df <- ot_unpack_all(df)
 
   list_cols <- names(df)[vapply(df, is.list, logical(1))]
-  children  <- list()
-  for (col in list_cols) {
-    child <- df[, c(id_col, col)]
-    names(child)[1] <- foreign_key
-    keep  <- !vapply(child[[col]], function(x) is.null(x) || (length(x) == 0L), logical(1))
-    child <- child[keep, ]
-    if (NROW(child) == 0L) {
-      next
-    }
-    child <- tidyr::unnest(child, cols = dplyr::all_of(col), keep_empty = TRUE)
-    for (inner in names(child)[vapply(child, function(x) is.list(x) && !is.data.frame(x),
-                                      logical(1))]) {
-      child <- tidyr::unnest(child, cols = dplyr::all_of(inner), keep_empty = TRUE)
-    }
-    child <- ot_unpack_all(child)
-    children[[paste0(parent_name, "_", col)]] <- tibble::as_tibble(child)
-  }
+  children  <- lapply(list_cols, function(col) ot_child_table(df, id_col, col, foreign_key))
+  names(children) <- sprintf("%s_%s", parent_name, list_cols)
+  children <- children[vapply(children, NROW, integer(1)) > 0L]
 
   parent <- df[, setdiff(names(df), list_cols)]
   tables <- list(tibble::as_tibble(parent))
@@ -275,6 +265,75 @@ ot_unpack_all <- function(df) {
     struct_cols <- names(df)[vapply(df, is.data.frame, logical(1))]
   }
   df
+}
+
+
+#' Build one child table from an array column
+#'
+#' Takes the parent key and one array column, keeps the rows that have a
+#' value, unnests the arrays (and arrays inside them), unpacks their structs
+#' and drops rows whose value columns are all empty.
+#'
+#' @param df parent table, structs already unpacked
+#' @param id_col the parent's key column
+#' @param col the array column
+#' @param foreign_key name the key column takes in the child table
+#' @keywords internal
+#' @return a tibble; it has no rows when the column holds no values
+ot_child_table <- function(df, id_col, col, foreign_key) {
+  child <- df[, c(id_col, col)]
+  names(child)[1] <- foreign_key
+  child <- child[!vapply(child[[col]], ot_is_empty_value, logical(1)), ]
+  if (NROW(child) > 0L) {
+    child <- tidyr::unnest(child, cols = dplyr::all_of(col), keep_empty = TRUE)
+    inner_cols <- names(child)[vapply(child, function(x) is.list(x) && !is.data.frame(x),
+                                      logical(1))]
+    for (inner in inner_cols) {
+      child <- tidyr::unnest(child, cols = dplyr::all_of(inner), keep_empty = TRUE)
+    }
+    child <- ot_drop_empty_rows(ot_unpack_all(child), foreign_key)
+  }
+  return(tibble::as_tibble(child))
+}
+
+
+#' TRUE when a nested value holds nothing
+#'
+#' NULL, a zero-length vector, a data frame with no rows, or a value whose
+#' leaves are all NA.
+#' @param x one element of a list column
+#' @keywords internal
+#' @return TRUE or FALSE
+ot_is_empty_value <- function(x) {
+  if (is.null(x)) {
+    return(TRUE)
+  }
+  if (is.data.frame(x)) {
+    return(NROW(x) == 0L || all(vapply(x, function(col) all(is.na(unlist(col))), logical(1))))
+  }
+  length(x) == 0L || all(is.na(unlist(x)))
+}
+
+
+#' Drop child rows whose value columns are all empty
+#'
+#' A child table holds only real values: a row is kept when at least one
+#' column other than the foreign key has a value.
+#' @param child child table
+#' @param foreign_key name of the key column pointing to the parent
+#' @keywords internal
+#' @return child without its empty rows
+ot_drop_empty_rows <- function(child, foreign_key) {
+  value_cols <- setdiff(names(child), foreign_key)
+  if (length(value_cols) == 0L || NROW(child) == 0L) {
+    return(child)
+  }
+  empty <- rep(TRUE, NROW(child))
+  for (col in value_cols) {
+    x <- child[[col]]
+    empty <- empty & if (is.list(x)) vapply(x, ot_is_empty_value, logical(1)) else is.na(x)
+  }
+  child[!empty, , drop = FALSE]
 }
 
 

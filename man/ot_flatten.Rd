@@ -21,6 +21,7 @@ named list of tibbles, the parent table first
 \description{
 Port of the Open Targets flattener: unpacks struct columns
 (\code{<struct>_<field>}) and turns each array column into a child table
-\code{<parent_name>_<column>} keyed by \code{<parent_name>_id}.
+\code{<parent_name>_<column>} keyed by \code{<parent_name>_id}. Child
+rows whose value columns are all empty are dropped.
 }
 \keyword{internal}
