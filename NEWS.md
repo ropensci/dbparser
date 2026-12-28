@@ -11,6 +11,10 @@
 *   Sample data for both sources is in the new `dbparser.data` package,
     installed from https://interstellar-sci.r-universe.dev.
 
+## OTHER CHANGES
+
+*   Package checks now run on Linux, macOS and Windows.
+
 # dbparser 2.3.1
 
 ## LICENSING
@@ -211,7 +215,7 @@ relational tables, ensuring the final subset is self-consistent.
 - Replaced "-" with "_" in tibbles column names (#111)
 - Renamed "primary_key" to "drugbank_id" in parsed drugs "general_information" tibble (#111)
 - Replaced "parent_key" keywords in different tibbles column names with original parent name (#111) 
-- Updated Vignette to use interactive [canvasXpress](https://canvasxpress.org) package plots
+- Updated Vignette to use interactive [canvasXpress](https://www.canvasxpress.org/) package plots
 
 ----
 

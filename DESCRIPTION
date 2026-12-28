@@ -14,10 +14,12 @@ Description: Parses drug and gene databases from their downloaded files:
     the 'DrugBank' XML database <https://go.drugbank.com/>, the 'OnSIDES' and
     'TWOSIDES' adverse drug event databases, Human Phenotype Ontology ('HPO')
     gene-phenotype associations, the 'HGNC' gene nomenclature files, Health
-    Canada's Drug Product Database ('DPD') data extract, and the 'openFDA'
-    'Drugs@FDA' and 'NDC' directory downloads. The parsed
-    tables are returned in an 'R' object called 'dvobject', which records the
-    source release, licence and file hashes.
+    Canada's Drug Product Database ('DPD') data extract, the 'openFDA'
+    'Drugs@FDA' and 'NDC' directory downloads, the 'Open Targets Platform'
+    datasets <https://platform.opentargets.org/>, and the 'ChEMBL' 'SQLite'
+    database <https://www.ebi.ac.uk/chembl/>. The parsed tables are returned
+    in an 'R' object called 'dvobject', which records the source release,
+    licence and file hashes.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
