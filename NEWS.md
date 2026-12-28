@@ -1,5 +1,10 @@
 # dbparser 2.3.1
 
+## LICENSING
+
+*   Copyright holder in LICENSE is now Interstellar for Consultation Services;
+    authors are unchanged.
+
 ## BUG FIXES
 
 *   `chromosome_location` in the CETT polypeptide tables (targets, enzymes,

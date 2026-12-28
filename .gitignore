@@ -33,9 +33,7 @@ Meta
 /doc/
 /Meta/
 
-# Internal and Claude files: never in the repository (owner, 14 Dec 2026).
-# They stay on disk; tools/check_no_internal.sh refuses them in a commit
-# (install the hooks once per clone: git config core.hooksPath tools/githooks).
+# Internal files: never in the repository; see tools/check_no_internal.sh
 CLAUDE.md
 .claude/
 AGENTS.md
