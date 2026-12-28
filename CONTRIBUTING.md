@@ -82,5 +82,5 @@ We try to follow the [GitHub flow](https://guides.github.com/introduction/flow/)
     * Test your code (bonus points for adding unit tests).
     * Document your code (see function documentation above).
     * Check your code with `devtools::check()` and aim for 0 errors and warnings.
-5. Commit and push your changes.
+5. Commit and push your changes. Maintainers: install the commit guard once per clone (git config core.hooksPath tools/githooks); it refuses internal files, AI session links, secret patterns and names listed in tools/internal_names.txt.
 6. Submit a [pull request](https://guides.github.com/activities/forking/#making-a-pull-request).

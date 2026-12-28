@@ -73,7 +73,8 @@
       2 Hirulog ""      DB00006    
       
       $drugs$mixtures
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: name <chr>, ingredients <chr>, drugbank_id <chr>
       
       $drugs$packagers
       # A tibble: 4 × 3
@@ -166,7 +167,8 @@
       # ℹ 629 more rows
       
       $drugs$sequences
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: sequence <chr>, format <chr>, drugbank_id <chr>
       
       $drugs$calculated_properties
       # A tibble: 26 × 4
@@ -185,7 +187,8 @@
       # ℹ 16 more rows
       
       $drugs$experimental_properties
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: kind <chr>, value <chr>, source <chr>, drugbank_id <chr>
       
       $drugs$external_identifiers
       # A tibble: 12 × 3
@@ -247,17 +250,27 @@
       
       $drugs$reactions
       $drugs$reactions$general_information
-      # A tibble: 0 × 0
+      # A tibble: 0 × 6
+      # ℹ 6 variables: sequence <chr>, left_drugbank_id <chr>,
+      #   left_drugbank_name <chr>, right_drugbank_id <chr>,
+      #   right_drugbank_name <chr>, drugbank_id <chr>
       
       $drugs$reactions$reactions_enzymes
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: enzyme_id <chr>, name <chr>, uniprot_id <chr>
       
       
       $drugs$snp_effects
-      # A tibble: 0 × 0
+      # A tibble: 0 × 9
+      # ℹ 9 variables: protein_name <chr>, gene_symbol <chr>, uniprot_id <chr>,
+      #   rs_id <chr>, allele <chr>, defining_change <chr>, description <chr>,
+      #   pubmed_id <chr>, drugbank_id <chr>
       
       $drugs$snp_adverse_reactions
-      # A tibble: 0 × 0
+      # A tibble: 0 × 9
+      # ℹ 9 variables: protein_name <chr>, gene_symbol <chr>, uniprot_id <chr>,
+      #   rs_id <chr>, allele <chr>, adverse_reaction <chr>, description <chr>,
+      #   pubmed_id <chr>, drugbank_id <chr>
       
       $drugs$food_interactions
       # A tibble: 2 × 2
@@ -267,10 +280,12 @@
       2 Avoid herbs and supplements with anticoagulant/antiplatelet activ… DB00006    
       
       $drugs$pdb_entries
-      # A tibble: 0 × 0
+      # A tibble: 0 × 2
+      # ℹ 2 variables: pdb_entry <chr>, drugbank_id <chr>
       
       $drugs$ahfs_codes
-      # A tibble: 0 × 0
+      # A tibble: 0 × 2
+      # ℹ 2 variables: ahfs_code <chr>, drugbank_id <chr>
       
       $drugs$affected_organisms
       # A tibble: 1 × 2
@@ -294,7 +309,10 @@
       
       
       $salts
-      # A tibble: 0 × 0
+      # A tibble: 0 × 11
+      # ℹ 11 variables: db_salt_id <chr>, name <chr>, unii <chr>, cas_number <chr>,
+      #   inchikey <chr>, average_mass <chr>, monoisotopic_mass <chr>, smiles <chr>,
+      #   inchi <chr>, formula <chr>, drugbank_id <chr>
       
       $products
       # A tibble: 34 × 19
@@ -319,7 +337,8 @@
       $references
       $references$drugs
       $references$drugs$books
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, isbn <chr>, citation <chr>, drugbank_id <chr>
       
       $references$drugs$articles
       # A tibble: 7 × 4
@@ -334,29 +353,37 @@
       7 A23    12851152  Gleason TG, Chengelis CP, Jackson CB, Lindstrom … DB00006    
       
       $references$drugs$links
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, drugbank_id <chr>
       
       $references$drugs$attachments
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, drugbank_id <chr>
       
       
       $references$carriers
       $references$carriers$books
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, isbn <chr>, citation <chr>, carrier_id <chr>
       
       $references$carriers$articles
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, pubmed_id <chr>, citation <chr>,
+      #   carrier_id <chr>
       
       $references$carriers$links
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, carrier_id <chr>
       
       $references$carriers$attachments
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, carrier_id <chr>
       
       
       $references$enzymes
       $references$enzymes$books
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, isbn <chr>, citation <chr>, enzyme_id <chr>
       
       $references$enzymes$articles
       # A tibble: 1 × 4
@@ -365,15 +392,18 @@
       1 A17596 18701766  Rudolph V, Rudolph TK, Schopfer FJ, Bonacci G, Lau… BE0001075
       
       $references$enzymes$links
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, enzyme_id <chr>
       
       $references$enzymes$attachments
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, enzyme_id <chr>
       
       
       $references$targets
       $references$targets$books
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, isbn <chr>, citation <chr>, target_id <chr>
       
       $references$targets$articles
       # A tibble: 6 × 4
@@ -387,50 +417,71 @@
       6 A9     11752352  Chen X, Ji ZL, Chen YZ: TTD: Therapeutic Target Da… BE0000048
       
       $references$targets$links
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, target_id <chr>
       
       $references$targets$attachments
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, target_id <chr>
       
       
       $references$transporters
       $references$transporters$books
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, isbn <chr>, citation <chr>, transporter_id <chr>
       
       $references$transporters$articles
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, pubmed_id <chr>, citation <chr>,
+      #   transporter_id <chr>
       
       $references$transporters$links
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, transporter_id <chr>
       
       $references$transporters$attachments
-      # A tibble: 0 × 0
+      # A tibble: 0 × 4
+      # ℹ 4 variables: ref_id <chr>, title <chr>, url <chr>, transporter_id <chr>
       
       
       
       $cett
       $cett$carriers
       $cett$carriers$general_information
-      # A tibble: 0 × 0
+      # A tibble: 0 × 6
+      # ℹ 6 variables: carrier_id <chr>, name <chr>, organism <chr>,
+      #   known_action <chr>, position <chr>, drugbank_id <chr>
       
       $cett$carriers$actions
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: action <chr>, carrier_id <chr>, drugbank_id <chr>
       
       $cett$carriers$polypeptides
       $cett$carriers$polypeptides$general_information
-      # A tibble: 0 × 0
+      # A tibble: 0 × 21
+      # ℹ 21 variables: polypeptide_id <chr>, source <chr>, name <chr>,
+      #   general_function <chr>, specific_function <chr>, gene_name <chr>,
+      #   locus <chr>, cellular_location <chr>, transmembrane_regions <chr>,
+      #   signal_regions <chr>, theoretical_pi <chr>, molecular_weight <chr>,
+      #   chromosome_location <chr>, organism <chr>, organism_ncbi_taxonomy_id <chr>,
+      #   amino_acid_sequence <chr>, amino_acid_format <chr>, gene_sequence <chr>,
+      #   gene_format <chr>, carrier_id <chr>, drugbank_id <chr>
       
       $cett$carriers$polypeptides$external_identy
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: resource <chr>, identifier <chr>, carrier_id <chr>
       
       $cett$carriers$polypeptides$synonyms
-      # A tibble: 0 × 0
+      # A tibble: 0 × 2
+      # ℹ 2 variables: synonym <chr>, carrier_id <chr>
       
       $cett$carriers$polypeptides$pfams
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: identifier <chr>, name <chr>, carrier_id <chr>
       
       $cett$carriers$polypeptides$go
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: category <chr>, description <chr>, carrier_id <chr>
       
       
       
@@ -576,26 +627,40 @@
       
       $cett$transporters
       $cett$transporters$general_information
-      # A tibble: 0 × 0
+      # A tibble: 0 × 6
+      # ℹ 6 variables: transporter_id <chr>, name <chr>, organism <chr>,
+      #   known_action <chr>, position <chr>, drugbank_id <chr>
       
       $cett$transporters$actions
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: action <chr>, transporter_id <chr>, drugbank_id <chr>
       
       $cett$transporters$polypeptides
       $cett$transporters$polypeptides$general_information
-      # A tibble: 0 × 0
+      # A tibble: 0 × 21
+      # ℹ 21 variables: polypeptide_id <chr>, source <chr>, name <chr>,
+      #   general_function <chr>, specific_function <chr>, gene_name <chr>,
+      #   locus <chr>, cellular_location <chr>, transmembrane_regions <chr>,
+      #   signal_regions <chr>, theoretical_pi <chr>, molecular_weight <chr>,
+      #   chromosome_location <chr>, organism <chr>, organism_ncbi_taxonomy_id <chr>,
+      #   amino_acid_sequence <chr>, amino_acid_format <chr>, gene_sequence <chr>,
+      #   gene_format <chr>, transporter_id <chr>, drugbank_id <chr>
       
       $cett$transporters$polypeptides$external_identy
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: resource <chr>, identifier <chr>, transporter_id <chr>
       
       $cett$transporters$polypeptides$synonyms
-      # A tibble: 0 × 0
+      # A tibble: 0 × 2
+      # ℹ 2 variables: synonym <chr>, transporter_id <chr>
       
       $cett$transporters$polypeptides$pfams
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: identifier <chr>, name <chr>, transporter_id <chr>
       
       $cett$transporters$polypeptides$go
-      # A tibble: 0 × 0
+      # A tibble: 0 × 3
+      # ℹ 3 variables: category <chr>, description <chr>, transporter_id <chr>
       
       
       

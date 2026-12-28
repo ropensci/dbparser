@@ -19,3 +19,4 @@
 ^paper\.bib$
 ^vignettes/articles$
 ^announce$
+^tools$

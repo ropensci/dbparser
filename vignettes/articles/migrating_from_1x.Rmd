@@ -1,0 +1,210 @@
+---
+title: "Migrating from dbparser 1.x"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Migrating from dbparser 1.x}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>",
+  message  = FALSE
+)
+```
+
+dbparser 2.x changed how DrugBank is parsed and renamed many columns. Code
+written for 1.x fails on the old names: for example,
+`cett$targets$general_information` has `target_id` and `drugbank_id`, where
+1.x's `targets()` returned `id` and `parent_key`. This page lists every
+renamed column.
+
+## What changed
+
+**One call instead of one function per table.** In 1.x you loaded the file
+with `read_drugbank_xml_db()` and then called one exported function per
+table, such as `targets()` or `drug_salts()`. In 2.x, `parseDrugBank()` reads
+the file and returns a `dvobject`, a nested list of tibbles; its
+`drug_options`, `references_options`, `cett_options`, `parse_salts` and
+`parse_products` arguments choose the tables. The table functions of 1.x are
+no longer exported.
+
+**Column names.** The changes follow a few patterns:
+
+- the key to the parent record is named after what it holds: `parent_key`,
+  `parent_id` and `primary_key` became `drugbank_id`, or `carrier_id`,
+  `enzyme_id`, `target_id`, `transporter_id` in the carrier, enzyme, target
+  and transporter (CETT) tables;
+- the CETT tables' own `id` became `carrier_id`, `enzyme_id`, `target_id`,
+  `transporter_id` and, for polypeptides, `polypeptide_id`;
+- hyphens became underscores (`ref-id` is `ref_id`, `mesh-id` is `mesh_id`);
+- the CETT actions and polypeptides tables gained a `drugbank_id` column.
+
+```{r}
+library(dbparser)
+
+drugbank <- parseDrugBank(
+  system.file("extdata", "drugbank_record_small_molecule.xml",
+              package = "dbparser"),
+  cett_options = "targets")
+
+names(drugbank$cett$targets$general_information)
+```
+
+## Renamed columns
+
+The table lists each 1.x table function, where its table is in the 2.x
+`dvobject`, and each column whose name changed. Columns not listed kept their
+name, and tables not listed (`drug_classification()`, `drug_pharmacology()`,
+`drug_food_interactions()`, `drug_affected_organisms()`) kept all their
+columns.
+
+| 1.x function | 2.x table | 1.x column | 2.x column |
+|---|---|---|---|
+| `drug_general_information()` | `drugs$general_information` | `primary_key` | `drugbank_id` |
+| `drug_syn()` | `drugs$synonyms` | `drugbank-id` | `drugbank_id` |
+| `drug_intern_brand()` | `drugs$international_brands` | `drugbank-id` | `drugbank_id` |
+| `drug_mixtures()` | `drugs$mixtures` | `parent_key` | `drugbank_id` |
+| `drug_packagers()` | `drugs$packagers` | `parent_key` | `drugbank_id` |
+| `drug_manufacturers()` | `drugs$manufacturers` | `drugbank-id` | `drugbank_id` |
+| `drug_prices()` | `drugs$prices` | `parent_key` | `drugbank_id` |
+| `drug_categories()` | `drugs$categories` | `mesh-id` | `mesh_id` |
+| `drug_categories()` | `drugs$categories` | `parent_key` | `drugbank_id` |
+| `drug_dosages()` | `drugs$dosages` | `parent_key` | `drugbank_id` |
+| `drug_atc_codes()` | `drugs$atc_codes` | `drugbank-id` | `drugbank_id` |
+| `drug_patents()` | `drugs$patents` | `pediatric-extension` | `pediatric_extension` |
+| `drug_patents()` | `drugs$patents` | `parent_key` | `drugbank_id` |
+| `drug_interactions()` | `drugs$drug_interactions` | `drugbank-id` | `target_drugbank_id` |
+| `drug_interactions()` | `drugs$drug_interactions` | `parent_key` | `drugbank_id` |
+| `drug_sequences()` | `drugs$sequences` | `parent_key` | `drugbank_id` |
+| `drug_calc_prop()` | `drugs$calculated_properties` | `parent_key` | `drugbank_id` |
+| `drug_exp_prop()` | `drugs$experimental_properties` | `parent_key` | `drugbank_id` |
+| `drug_ex_identity()` | `drugs$external_identifiers` | `parent_key` | `drugbank_id` |
+| `drug_pathway()` | `drugs$pathway$general_information` | `parent_key` | `drugbank_id` |
+| `drug_pathway_drugs()` | `drugs$pathway$pathway_drugs` | `drugbank-id` | `drugbank_id` |
+| `drug_pathway_drugs()` | `drugs$pathway$pathway_drugs` | `parent_key` | `smpdb_id` |
+| `drug_pathway_enzyme()` | `drugs$pathway$pathway_enzyme` | `pathway_id` | `smpdb_id` |
+| `drug_reactions()` | `drugs$reactions$general_information` | `parent_key` | `drugbank_id` |
+| `drug_groups()` | `drugs$groups` | `drugbank-id` | `drugbank_id` |
+| `drug_external_links()` | `drugs$external_links` | `parent_key` | `drugbank_id` |
+| `drugs_articles()` | `references$drugs$articles` | `pubmed-id` | `pubmed_id` |
+| `drugs_articles()` | `references$drugs$articles` | `parent_key` | `drugbank_id` |
+| `drugs_articles()` | `references$drugs$articles` | `ref-id` | `ref_id` |
+| `drugs_links()` | `references$drugs$links` | `parent_key` | `drugbank_id` |
+| `drugs_links()` | `references$drugs$links` | `ref-id` | `ref_id` |
+| `carriers_articles()` | `references$carriers$articles` | `ref-id` | `ref_id` |
+| `carriers_articles()` | `references$carriers$articles` | `pubmed-id` | `pubmed_id` |
+| `carriers_articles()` | `references$carriers$articles` | `parent_key` | `carrier_id` |
+| `enzymes_articles()` | `references$enzymes$articles` | `ref-id` | `ref_id` |
+| `enzymes_articles()` | `references$enzymes$articles` | `pubmed-id` | `pubmed_id` |
+| `enzymes_articles()` | `references$enzymes$articles` | `parent_key` | `enzyme_id` |
+| `targets_articles()` | `references$targets$articles` | `pubmed-id` | `pubmed_id` |
+| `targets_articles()` | `references$targets$articles` | `parent_key` | `target_id` |
+| `targets_articles()` | `references$targets$articles` | `ref-id` | `ref_id` |
+| `targets_links()` | `references$targets$links` | `ref-id` | `ref_id` |
+| `targets_links()` | `references$targets$links` | `parent_key` | `target_id` |
+| `transporters_articles()` | `references$transporters$articles` | `ref-id` | `ref_id` |
+| `transporters_articles()` | `references$transporters$articles` | `pubmed-id` | `pubmed_id` |
+| `transporters_articles()` | `references$transporters$articles` | `parent_key` | `transporter_id` |
+| `carriers()` | `cett$carriers$general_information` | `id` | `carrier_id` |
+| `carriers()` | `cett$carriers$general_information` | `parent_key` | `drugbank_id` |
+| `carriers_actions()` | `cett$carriers$actions` | `parent_id` | `carrier_id` |
+| `carriers_actions()` | `cett$carriers$actions` | (new) | `drugbank_id` |
+| `carriers_polypeptides()` | `cett$carriers$polypeptides$general_information` | `id` | `polypeptide_id` |
+| `carriers_polypeptides()` | `cett$carriers$polypeptides$general_information` | `parent_id` | `carrier_id` |
+| `carriers_polypeptides()` | `cett$carriers$polypeptides$general_information` | (new) | `drugbank_id` |
+| `carriers_polypep_ex_ident()` | `cett$carriers$polypeptides$external_identy` | `parent_key` | `carrier_id` |
+| `carriers_polypeptides_syn()` | `cett$carriers$polypeptides$synonyms` | `parent_key` | `carrier_id` |
+| `carriers_polypeptides_pfams()` | `cett$carriers$polypeptides$pfams` | `parent_key` | `carrier_id` |
+| `carriers_polypeptides_go()` | `cett$carriers$polypeptides$go` | `parent_key` | `carrier_id` |
+| `enzymes()` | `cett$enzymes$general_information` | `id` | `enzyme_id` |
+| `enzymes()` | `cett$enzymes$general_information` | `parent_key` | `drugbank_id` |
+| `enzymes()` | `cett$enzymes$general_information` | `inhibition-strength` | `inhibition_strength` |
+| `enzymes()` | `cett$enzymes$general_information` | `induction-strength` | `induction_strength` |
+| `enzymes_actions()` | `cett$enzymes$actions` | `parent_id` | `enzyme_id` |
+| `enzymes_actions()` | `cett$enzymes$actions` | (new) | `drugbank_id` |
+| `enzymes_polypeptides()` | `cett$enzymes$polypeptides$general_information` | `id` | `polypeptide_id` |
+| `enzymes_polypeptides()` | `cett$enzymes$polypeptides$general_information` | `parent_id` | `enzyme_id` |
+| `enzymes_polypeptides()` | `cett$enzymes$polypeptides$general_information` | (new) | `drugbank_id` |
+| `enzymes_polypep_ex_ident()` | `cett$enzymes$polypeptides$external_identy` | `parent_key` | `enzyme_id` |
+| `enzymes_polypeptides_syn()` | `cett$enzymes$polypeptides$synonyms` | `parent_key` | `enzyme_id` |
+| `enzymes_polypeptides_pfams()` | `cett$enzymes$polypeptides$pfams` | `parent_key` | `enzyme_id` |
+| `enzymes_polypeptides_go()` | `cett$enzymes$polypeptides$go` | `parent_key` | `enzyme_id` |
+| `targets()` | `cett$targets$general_information` | `id` | `target_id` |
+| `targets()` | `cett$targets$general_information` | `parent_key` | `drugbank_id` |
+| `targets_actions()` | `cett$targets$actions` | `parent_id` | `target_id` |
+| `targets_actions()` | `cett$targets$actions` | (new) | `drugbank_id` |
+| `targets_polypeptides()` | `cett$targets$polypeptides$general_information` | `id` | `polypeptide_id` |
+| `targets_polypeptides()` | `cett$targets$polypeptides$general_information` | `parent_id` | `target_id` |
+| `targets_polypeptides()` | `cett$targets$polypeptides$general_information` | (new) | `drugbank_id` |
+| `targets_polypep_ex_ident()` | `cett$targets$polypeptides$external_identy` | `parent_key` | `target_id` |
+| `targets_polypeptides_syn()` | `cett$targets$polypeptides$synonyms` | `parent_key` | `target_id` |
+| `targets_polypeptides_pfams()` | `cett$targets$polypeptides$pfams` | `parent_key` | `target_id` |
+| `targets_polypeptides_go()` | `cett$targets$polypeptides$go` | `parent_key` | `target_id` |
+| `transporters()` | `cett$transporters$general_information` | `id` | `transporter_id` |
+| `transporters()` | `cett$transporters$general_information` | `parent_key` | `drugbank_id` |
+| `transporters_actions()` | `cett$transporters$actions` | `parent_id` | `transporter_id` |
+| `transporters_actions()` | `cett$transporters$actions` | (new) | `drugbank_id` |
+| `transporters_polypeptides()` | `cett$transporters$polypeptides$general_information` | `id` | `polypeptide_id` |
+| `transporters_polypeptides()` | `cett$transporters$polypeptides$general_information` | `parent_id` | `transporter_id` |
+| `transporters_polypeptides()` | `cett$transporters$polypeptides$general_information` | (new) | `drugbank_id` |
+| `transporters_polypep_ex_ident()` | `cett$transporters$polypeptides$external_identy` | `parent_key` | `transporter_id` |
+| `transporters_polypeptides_syn()` | `cett$transporters$polypeptides$synonyms` | `parent_key` | `transporter_id` |
+| `transporters_polypeptides_pfams()` | `cett$transporters$polypeptides$pfams` | `parent_key` | `transporter_id` |
+| `transporters_polypeptides_go()` | `cett$transporters$polypeptides$go` | `parent_key` | `transporter_id` |
+| `drug_products()` | `products` | `ndc-id` | `ndc_id` |
+| `drug_products()` | `products` | `ndc-product-code` | `ndc_product_code` |
+| `drug_products()` | `products` | `dpd-id` | `dpd_id` |
+| `drug_products()` | `products` | `ema-product-code` | `ema_product_code` |
+| `drug_products()` | `products` | `ema-ma-number` | `ema_ma_number` |
+| `drug_products()` | `products` | `started-marketing-on` | `started_marketing_on` |
+| `drug_products()` | `products` | `ended-marketing-on` | `ended_marketing_on` |
+| `drug_products()` | `products` | `dosage-form` | `dosage_form` |
+| `drug_products()` | `products` | `fda-application-number` | `fda_application_number` |
+| `drug_products()` | `products` | `over-the-counter` | `over_the_counter` |
+| `drug_products()` | `products` | `parent_key` | `drugbank_id` |
+
+## Tables with no example data
+
+None of the example records bundled with the package has these nodes, so
+their 1.x columns could not be compared. In 1.x such tables kept DrugBank's
+hyphenated element names and a `parent_key` column; the 2.x columns are:
+
+| 1.x function | 2.x table | 2.x columns |
+|---|---|---|
+| `drug_reactions_enzymes()` | `drugs$reactions$reactions_enzymes` | `enzyme_id`, `name`, `uniprot_id` |
+| `drug_snp_effects()` | `drugs$snp_effects` | `protein_name`, `gene_symbol`, `uniprot_id`, `rs_id`, `allele`, `defining_change`, `description`, `pubmed_id`, `drugbank_id` |
+| `drug_snp_adverse_reactions()` | `drugs$snp_adverse_reactions` | `protein_name`, `gene_symbol`, `uniprot_id`, `rs_id`, `allele`, `adverse_reaction`, `description`, `pubmed_id`, `drugbank_id` |
+| `drug_pdb_entries()` | `drugs$pdb_entries` | `pdb_entry`, `drugbank_id` |
+| `drug_ahfs_codes()` | `drugs$ahfs_codes` | `ahfs_code`, `drugbank_id` |
+| `drugs_textbooks()` | `references$drugs$books` | `ref_id`, `isbn`, `citation`, `drugbank_id` |
+| `drugs_attachments()` | `references$drugs$attachments` | `ref_id`, `title`, `url`, `drugbank_id` |
+| `carriers_textbooks()` | `references$carriers$books` | `ref_id`, `isbn`, `citation`, `carrier_id` |
+| `carriers_links()` | `references$carriers$links` | `ref_id`, `title`, `url`, `carrier_id` |
+| `carriers_attachments()` | `references$carriers$attachments` | `ref_id`, `title`, `url`, `carrier_id` |
+| `enzymes_textbooks()` | `references$enzymes$books` | `ref_id`, `isbn`, `citation`, `enzyme_id` |
+| `enzymes_links()` | `references$enzymes$links` | `ref_id`, `title`, `url`, `enzyme_id` |
+| `enzymes_attachments()` | `references$enzymes$attachments` | `ref_id`, `title`, `url`, `enzyme_id` |
+| `targets_textbooks()` | `references$targets$books` | `ref_id`, `isbn`, `citation`, `target_id` |
+| `targets_attachments()` | `references$targets$attachments` | `ref_id`, `title`, `url`, `target_id` |
+| `transporters_textbooks()` | `references$transporters$books` | `ref_id`, `isbn`, `citation`, `transporter_id` |
+| `transporters_links()` | `references$transporters$links` | `ref_id`, `title`, `url`, `transporter_id` |
+| `transporters_attachments()` | `references$transporters$attachments` | `ref_id`, `title`, `url`, `transporter_id` |
+| `drug_salts()` | `salts` | `db_salt_id`, `name`, `unii`, `cas_number`, `inchikey`, `average_mass`, `monoisotopic_mass`, `smiles`, `inchi`, `formula`, `drugbank_id` |
+
+## How this page was made
+
+Nothing in the tables above was typed by hand. The script
+`tools/migration_columns.R` in the package's
+[source repository](https://github.com/ropensci/dbparser) runs the DrugBank parsers of dbparser
+1.2.0, the last 1.x release, and of the current version on the example
+records in `inst/extdata`, and compares the column names of each table. The
+example records have no carriers or transporters, so the script also reads a
+temporary copy of the small-molecule record with its targets renamed to
+carriers, then to transporters.
+
+Since 2.3.1, a table whose node is absent from every record is a zero-row
+tibble with the columns above, never an empty 0 x 0 tibble, so code that
+selects these columns works on any DrugBank file.

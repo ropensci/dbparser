@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Refuses internal files, claude.ai links, secrets and internal names (tools/check_no_internal.sh).
+exec "$(git rev-parse --show-toplevel)/tools/check_no_internal.sh"

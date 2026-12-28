@@ -1,6 +1,6 @@
 Package: dbparser
 Title: Drugs Databases Parser
-Version: 2.3.0
+Version: 2.3.1
 Authors@R:
     c(
     person("Mohammed", "Ali", email = "mohammed.ali@interstellar-egypt.com", role = c("aut", "cre")),
