@@ -13,11 +13,15 @@ list of references valid options
 returns references node valid options.
 }
 \seealso{
-Other parsers: 
-\code{\link{cett_nodes_options}()},
-\code{\link{drug_node_options}()},
-\code{\link{parseDrugBank}()},
-\code{\link{parseOnSIDES}()},
-\code{\link{parseTWOSIDES}()}
+Other parsers:
+\code{\link[=cett_nodes_options]{cett_nodes_options()}},
+\code{\link[=drug_node_options]{drug_node_options()}},
+\code{\link[=parseDrugBank]{parseDrugBank()}},
+\code{\link[=parseHGNC]{parseHGNC()}},
+\code{\link[=parseHPO]{parseHPO()}},
+\code{\link[=parseHealthCanadaDPD]{parseHealthCanadaDPD()}},
+\code{\link[=parseOnSIDES]{parseOnSIDES()}},
+\code{\link[=parseOpenFDA]{parseOpenFDA()}},
+\code{\link[=parseTWOSIDES]{parseTWOSIDES()}}
 }
 \concept{parsers}

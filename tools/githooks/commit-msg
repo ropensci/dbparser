@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Refuses a commit message with a "Claude-Session:" line or a claude.ai link.
+if grep -Eiq '^[[:space:]]*Claude-Session:|claude\.ai/' "$1"; then
+  echo "commit-msg: refused: a Claude-Session line or a claude.ai link in the message." >&2
+  exit 1
+fi
+exit 0

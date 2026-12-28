@@ -12,8 +12,8 @@
 <link rel="icon" sizes="any" href="../favicon.ico">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Unlocking DrugBank: Parsing and Visualizing Mechanistic Data">
 </head>
@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dbparser</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,13 +34,24 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="active nav-item"><a class="nav-link" href="../articles/dbparser.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/getting_started.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
+<li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/dbparser_2_2.html">Introducing dbparser 2.2.0</a></li>
+<li><a class="dropdown-item" href="../articles/getting_started.html">Getting started with dbparser</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Worked examples</h6></li>
+    <li><a class="dropdown-item" href="../articles/dbparser.html">Unlocking DrugBank: Parsing and Visualizing Mechanistic Data</a></li>
     <li><a class="dropdown-item" href="../articles/drugbank_nside.html">Integrated Pharmacovigilance: Linking DrugBank, OnSIDES, and TWOSIDES</a></li>
+    <li><a class="dropdown-item" href="../articles/hpo_target_phenotypes.html">Anticipating On-Target Drug Effects with HPO Gene-Phenotype Data</a></li>
+    <li><a class="dropdown-item" href="../articles/cett_mechanisms.html">Drug Mechanism Profiling with CETT Actions</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Data structures</h6></li>
+    <li><a class="dropdown-item" href="../articles/dvobject_structures.html">dvobject structures by parser</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Release notes</h6></li>
+    <li><a class="dropdown-item" href="../articles/dbparser_2_2.html">Introducing dbparser 2.2.0</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -59,16 +70,16 @@
 
 
 
-<script src="dbparser_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="dbparser_files/canvasXpress-58.7/canvasXpress.css" rel="stylesheet">
-<script src="dbparser_files/canvasXpress-58.7/canvasXpress.min.js"></script><script src="dbparser_files/canvasXpress-binding-1.58.7/canvasXpress.js"></script><div class="row">
+<script src="dbparser_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="dbparser_files/canvasXpress-70.3/canvasXpress.css" rel="stylesheet">
+<script src="dbparser_files/canvasXpress-70.3/canvasXpress.min.js"></script><script src="dbparser_files/canvasXpress-binding-1.70.3/canvasXpress.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Unlocking DrugBank: Parsing and Visualizing Mechanistic Data</h1>
                         <h4 data-toc-skip class="author">Mohammed
 Ali</h4>
             
-            <h4 data-toc-skip class="date">2026-02-14</h4>
+            <h4 data-toc-skip class="date">2026-11-07</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/ropensci/dbparser/blob/HEAD/vignettes/dbparser.Rmd" class="external-link"><code>vignettes/dbparser.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/ropensci/dbparser/blob/HEAD/vignettes/articles/dbparser.Rmd" class="external-link"><code>vignettes/articles/dbparser.Rmd</code></a></small>
       <div class="d-none name"><code>dbparser.Rmd</code></div>
     </div>
 
@@ -218,7 +229,7 @@ drugs mostly inhibitors, agonists, or antagonists?</p>
 combine it with real-world data!</p>
 <p><code>dbparser</code> now supports <strong>OnSIDES</strong> (Adverse
 Events) and <strong>TWOSIDES</strong> (Drug-Drug Interactions).</p>
-<p>Check out the <strong><a href="drugbank_nside.html">Integrated
+<p>Check out the <strong><a href="https://docs.ropensci.org/dbparser/articles/drugbank_nside.html">Integrated
 Pharmacovigilance Vignette</a></strong> to learn how to merge these
 databases to perform polypharmacy risk analysis.</p>
 </div>
@@ -229,11 +240,11 @@ databases to perform polypharmacy risk analysis.</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="http://mohammedfcis.github.io" class="external-link">Mohammed Ali</a>, Ali Ezzat.</p>
+  <p>Developed by <a href="http://mohammedfcis.github.io" class="external-link">Mohammed Ali</a>, Ali Ezzat, Interstellar.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

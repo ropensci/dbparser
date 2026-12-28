@@ -32,3 +32,21 @@ doc
 Meta
 /doc/
 /Meta/
+
+# Internal files: never in the repository; see tools/check_no_internal.sh
+CLAUDE.md
+.claude/
+AGENTS.md
+.cursor*
+*.Rhistory
+.env*
+!.env.example
+**/PLAN.md
+*prompt*.md
+docs/prompts/
+docs/archive/
+docs/releases/
+docs/sessions/
+tools/internal_names.txt
+# announcement drafts and recordings: kept locally
+announce/

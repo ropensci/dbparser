@@ -35,6 +35,7 @@ can now build a massive, multi-domain pharmacovigilance dataset in three
 lines of R code:
 
 ``` r
+
 library(dbparser)
 library(dplyr)
 
@@ -59,7 +60,7 @@ micro-datasets—perfect for creating unit tests or teaching materials.
 
 To demonstrate the power of this new workflow, we included a
 comprehensive new vignette: **[Integrated
-Pharmacovigilance](https://docs.ropensci.org/dbparser/articles/drugbank_nside.md)**
+Pharmacovigilance](https://docs.ropensci.org/dbparser/articles/drugbank_nside.html)**
 
 In this tutorial, we perform a live analysis of **Leuprolide** (a
 hormone therapy) and **Calcitriol** (Vitamin D). We define their
@@ -74,6 +75,7 @@ the latest features immediately, in case it is not available on CRAN
 yet.
 
 ``` r
+
 devtools::install_github("ropensci/dbparser")
 ```
 
