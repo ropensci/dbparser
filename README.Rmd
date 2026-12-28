@@ -62,11 +62,24 @@ pak::pak("ropensci/dbparser")
 | `parseHGNC()` | [HGNC](https://www.genenames.org/) | `hgnc_complete_set.txt`, optionally `withdrawn.txt` | `gene`, `gene_name`, `withdrawn` | CC0-1.0 | 2.3.0 |
 | `parseHealthCanadaDPD()` | [Health Canada Drug Product Database](https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/what-data-extract-drug-product-database.html) | `allfiles.zip`, `allfiles_ap.zip`, `allfiles_ia.zip`, `allfiles_dr.zip` (or their unzipped folders) and `inactive.zip` | `drug_product`, `active_ingredients`, `companies`, `form`, `packaging`, `pharmaceutical_std`, `route`, `schedule`, `status`, `therapeutic_class`, `veterinary_species`, `biosimilars`, `inactive_products` | OGL-Canada-2.0 | 2.3.0 |
 | `parseOpenFDA()` | [openFDA](https://open.fda.gov/) | `drug-drugsfda-0001-of-0001.json.zip`, `drug-ndc-0001-of-0001.json.zip` (or the unzipped JSON) | `drugsfda_application`, `drugsfda_product`, `drugsfda_active_ingredient`, `drugsfda_submission`, `drugsfda_submission_property_type`, `drugsfda_application_doc`, `drugsfda_openfda`, `ndc_product`, `ndc_active_ingredient`, `ndc_route`, `ndc_pharm_class`, `ndc_packaging`, `ndc_openfda` | CC0-1.0 | 2.3.0 |
+| `parseOpenTargets()` | [Open Targets Platform](https://platform.opentargets.org/) | One folder per dataset of parquet files, as `downloadOpenTargets()` saves them (datasets listed by `opentargets_datasets()`) | One table per dataset, plus a child table per array column (e.g. `drug_molecule_tradeNames`, `transcript_exons`) | CC0-1.0 (drug tables come from ChEMBL, CC-BY-SA-3.0) | 2.4.0 |
+| `parseChEMBL()` | [ChEMBL](https://www.ebi.ac.uk/chembl/) | `chembl_<n>.db`, or the `chembl_<n>_sqlite.tar.gz` it comes in | `molecule_dictionary`, `molecule_hierarchy`, `molecule_synonyms`, `compound_structures`, `drug_mechanism`, `drug_warning`, `drug_warning_country`, `target_dictionary`, `target_components`, `component_sequences`, `component_class`, `protein_classification` | CC-BY-SA-3.0 | 2.4.0 |
 
 Each source keeps its own licence; check its terms before use. "Not stated"
 means the source's own pages give no licence for the data; every parsed object
 records the source's licence, terms page and requested citation (see
 `get_source_metadata()`).
+
+**Sample data.** The Open Targets and ChEMBL parsers have no sample files
+inside dbparser. Small extracts of Open Targets 26.12 and ChEMBL 37, with
+their own licences, are in the `dbparser.data` package, on r-universe rather
+than CRAN:
+
+```r
+install.packages("dbparser.data",
+                 repos = c("https://interstellar-sci.r-universe.dev", getOption("repos")))
+dbparser.data::dbparser_data_path("chembl", "chembl_37_sample.db")
+```
 
 The DrugBank XML is downloaded from [DrugBank](https://go.drugbank.com/releases/latest)
 with a free [account](https://go.drugbank.com/public_users/sign_up); versions
@@ -76,7 +89,8 @@ version, please submit an [issue](https://github.com/ropensci/dbparser/issues).
 **Tutorials:** [Getting started](https://docs.ropensci.org/dbparser/articles/getting_started.html),
 and the worked examples on [DrugBank](https://docs.ropensci.org/dbparser/articles/dbparser.html),
 [integrated pharmacovigilance](https://docs.ropensci.org/dbparser/articles/drugbank_nside.html)
-and [HPO target phenotypes](https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html).
+[HPO target phenotypes](https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html)
+and [ChEMBL](https://docs.ropensci.org/dbparser/articles/chembl.html).
 
 ## Quick Start
 

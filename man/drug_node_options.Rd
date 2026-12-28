@@ -15,6 +15,7 @@ returns drug node valid options.
 \seealso{
 Other parsers:
 \code{\link[=cett_nodes_options]{cett_nodes_options()}},
+\code{\link[=parseChEMBL]{parseChEMBL()}},
 \code{\link[=parseDrugBank]{parseDrugBank()}},
 \code{\link[=parseHGNC]{parseHGNC()}},
 \code{\link[=parseHPO]{parseHPO()}},

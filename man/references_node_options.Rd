@@ -16,6 +16,7 @@ returns references node valid options.
 Other parsers:
 \code{\link[=cett_nodes_options]{cett_nodes_options()}},
 \code{\link[=drug_node_options]{drug_node_options()}},
+\code{\link[=parseChEMBL]{parseChEMBL()}},
 \code{\link[=parseDrugBank]{parseDrugBank()}},
 \code{\link[=parseHGNC]{parseHGNC()}},
 \code{\link[=parseHPO]{parseHPO()}},

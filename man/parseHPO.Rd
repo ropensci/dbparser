@@ -69,6 +69,7 @@ show_dvobject_metadata(hpo_db)
 Other parsers:
 \code{\link[=cett_nodes_options]{cett_nodes_options()}},
 \code{\link[=drug_node_options]{drug_node_options()}},
+\code{\link[=parseChEMBL]{parseChEMBL()}},
 \code{\link[=parseDrugBank]{parseDrugBank()}},
 \code{\link[=parseHGNC]{parseHGNC()}},
 \code{\link[=parseHealthCanadaDPD]{parseHealthCanadaDPD()}},

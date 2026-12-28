@@ -43,6 +43,7 @@ articles:
   - articles/drugbank_nside
   - articles/hpo_target_phenotypes
   - articles/hgnc_gene_list
+  - articles/chembl
   - cett_mechanisms
 - title: "Data structures"
   navbar: "Data structures"
@@ -63,6 +64,10 @@ reference:
   desc: "Download Open Targets Platform datasets and list the ones parseOpenTargets() reads"
   contents:
     - has_concept("opentargets")
+- title: "ChEMBL"
+  desc: "The ChEMBL tables parseChEMBL() reads"
+  contents:
+    - has_concept("chembl")
 - title: "Utility functions"
   desc: "Different functions to handle dvobject"
   contents:

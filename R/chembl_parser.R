@@ -51,7 +51,8 @@ chembl_tables <- function() {
 #' \code{warning_description}.
 #'
 #' The release and its date are read from the database's own \code{version}
-#' table when present (e.g. "ChEMBL_37"); \code{release} and
+#' table when present: of its rows (one per component, e.g. EFO, RDKit), the
+#' one named \code{ChEMBL_<number>} (e.g. "ChEMBL_37"); \code{release} and
 #' \code{release_date} override them. ChEMBL data are licensed under CC BY-SA
 #' 3.0; ChEMBL asks that its IDs be kept and its release shown. Both are
 #' recorded in the object's metadata (see \code{\link{get_source_metadata}}).
@@ -144,7 +145,7 @@ parseChEMBL <- function(sqlite_path,
       licence_url  = "https://creativecommons.org/licenses/by-sa/3.0/",
       attribution  = paste0(
         "ChEMBL data is from http://www.ebi.ac.uk/chembl - the version of ChEMBL is ",
-        if (is.na(metadata_text(release))) "not recorded" else release, ".")))
+        if (is.na(metadata_text(release))) "not recorded" else tolower(release), ".")))
 }
 
 
@@ -183,6 +184,9 @@ split_warning_countries <- function(drug_warning) {
 
 
 #' Release name and date from ChEMBL's version table
+#'
+#' The table has one row per component; the release is the row named
+#' ChEMBL_<number>. NA when there is not exactly one such row.
 #' @param con DBI connection
 #' @param present table names in the database
 #' @keywords internal
@@ -193,6 +197,7 @@ read_chembl_version <- function(con, present) {
     return(list(release = NA_character_, release_date = NA_character_))
   }
   version <- DBI::dbGetQuery(con, "SELECT name, creation_date FROM version")
+  version <- version[grepl("^ChEMBL_[0-9]+$", version$name), , drop = FALSE]
   if (NROW(version) != 1L) {
     return(list(release = NA_character_, release_date = NA_character_))
   }
