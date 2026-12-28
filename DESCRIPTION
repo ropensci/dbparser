@@ -1,6 +1,6 @@
 Package: dbparser
 Title: Drugs Databases Parser
-Version: 2.3.1
+Version: 2.4.0
 Authors@R:
     c(
     person("Mohammed", "Ali", email = "mohammed.ali@interstellar-egypt.com", role = c("aut", "cre")),
@@ -31,11 +31,16 @@ Imports:
     utils,
     XML
 Suggests:
+    arrow,
     canvasXpress,
+    dbparser.data,
+    DBI,
     knitr,
     rmarkdown,
+    RSQLite,
     testthat,
     tidyr
+Additional_repositories: https://interstellar-sci.r-universe.dev
 VignetteBuilder: knitr
 URL: https://docs.ropensci.org/dbparser/, https://github.com/ropensci/dbparser,
     https://interstellar-egypt.com
