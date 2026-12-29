@@ -58,11 +58,24 @@ pak::pak("ropensci/dbparser")
 | `parseHGNC()` | [HGNC](https://www.genenames.org/) | `hgnc_complete_set.txt`, optionally `withdrawn.txt` | `gene`, `gene_name`, `withdrawn` | CC0-1.0 | 2.3.0 |
 | `parseHealthCanadaDPD()` | [Health Canada Drug Product Database](https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/what-data-extract-drug-product-database.html) | `allfiles.zip`, `allfiles_ap.zip`, `allfiles_ia.zip`, `allfiles_dr.zip` (or their unzipped folders) and `inactive.zip` | `drug_product`, `active_ingredients`, `companies`, `form`, `packaging`, `pharmaceutical_std`, `route`, `schedule`, `status`, `therapeutic_class`, `veterinary_species`, `biosimilars`, `inactive_products` | OGL-Canada-2.0 | 2.3.0 |
 | `parseOpenFDA()` | [openFDA](https://open.fda.gov/) | `drug-drugsfda-0001-of-0001.json.zip`, `drug-ndc-0001-of-0001.json.zip` (or the unzipped JSON) | `drugsfda_application`, `drugsfda_product`, `drugsfda_active_ingredient`, `drugsfda_submission`, `drugsfda_submission_property_type`, `drugsfda_application_doc`, `drugsfda_openfda`, `ndc_product`, `ndc_active_ingredient`, `ndc_route`, `ndc_pharm_class`, `ndc_packaging`, `ndc_openfda` | CC0-1.0 | 2.3.0 |
+| `parseOpenTargets()` | [Open Targets Platform](https://platform.opentargets.org/) | One folder per dataset of parquet files, as `downloadOpenTargets()` saves them (datasets listed by `opentargets_datasets()`) | One table per dataset, plus a child table per array column (e.g. `drug_molecule_tradeNames`, `transcript_exons`) | CC0-1.0 (drug tables come from ChEMBL, CC-BY-SA-3.0) | 2.4.0 |
+| `parseChEMBL()` | [ChEMBL](https://www.ebi.ac.uk/chembl/) | `chembl_<n>.db`, or the `chembl_<n>_sqlite.tar.gz` it comes in | `molecule_dictionary`, `molecule_hierarchy`, `molecule_synonyms`, `compound_structures`, `drug_mechanism`, `drug_warning`, `drug_warning_country`, `target_dictionary`, `target_components`, `component_sequences`, `component_class`, `protein_classification` | CC-BY-SA-3.0 | 2.4.0 |
 
 Each source keeps its own licence; check its terms before use. “Not
 stated” means the source’s own pages give no licence for the data; every
 parsed object records the source’s licence, terms page and requested
 citation (see `get_source_metadata()`).
+
+**Sample data.** The Open Targets and ChEMBL parsers have no sample
+files inside dbparser. Small extracts of Open Targets 26.12 and ChEMBL
+37, with their own licences, are in the `dbparser.data` package, on
+r-universe rather than CRAN:
+
+``` r
+install.packages("dbparser.data",
+                 repos = c("https://interstellar-sci.r-universe.dev", getOption("repos")))
+dbparser.data::dbparser_data_path("chembl", "chembl_37_sample.db")
+```
 
 The DrugBank XML is downloaded from
 [DrugBank](https://go.drugbank.com/releases/latest) with a free
@@ -76,9 +89,12 @@ started](https://docs.ropensci.org/dbparser/articles/getting_started.html),
 and the worked examples on
 [DrugBank](https://docs.ropensci.org/dbparser/articles/dbparser.html),
 [integrated
-pharmacovigilance](https://docs.ropensci.org/dbparser/articles/drugbank_nside.html)
-and [HPO target
-phenotypes](https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html).
+pharmacovigilance](https://docs.ropensci.org/dbparser/articles/drugbank_nside.html),
+[HPO target
+phenotypes](https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html),
+[Open
+Targets](https://docs.ropensci.org/dbparser/articles/opentargets.html)
+and [ChEMBL](https://docs.ropensci.org/dbparser/articles/chembl.html).
 
 ## Quick Start
 
@@ -141,60 +157,14 @@ is listed in [Migrating from
 
 ## Use dbparser from Claude
 
-[dbparser.mcp](https://github.com/interstellar-egypt/dbparser.mcp) lets
+[dbparser.mcp](https://github.com/interstellar-sci/dbparser.mcp) lets
 Claude Code and Claude Desktop parse and read your local database files
 through dbparser, with each dataset’s source, release and licence in
 every answer. Install:
 
 ``` r
-remotes::install_github("interstellar-egypt/dbparser.mcp")
+remotes::install_github("interstellar-sci/dbparser.mcp")
 ```
-
-## Commercial support and extensions
-
-dbparser is free and open source, and it stays that way: every parser
-for an open database is part of this package.
-
-It is maintained by [Interstellar](https://interstellar-egypt.com),
-which also offers:
-
-- **dbparser Pro:** loads licensed sources (for example DrugBank, under
-  your own licence) and your private data into PostgreSQL, matches
-  products and ingredients across sources, with scheduled refresh,
-  release-to-release comparison and validation reports.
-- **Services:** data integration, custom sources, analysis apps and
-  training for life-science teams.
-
-> **Try DrugVerse Scope.** Built on dbparser by the same team: one page
-> per drug or gene, with its mechanism, where it is approved (Health
-> Canada, FDA), its indications and safety signals, and the source and
-> version on every section. Free Community account:
-> <https://interstellar-egypt.com/signup> · Research use only.
-
-Questions or early access: <info@interstellar-egypt.com>
-
-|  | dbparser (free, open source) | dbparser Pro |
-|----|:--:|:--:|
-| Parsers: DrugBank XML (from your own download), OnSIDES, TWOSIDES, HPO, HGNC, Health Canada DPD, openFDA (Drugs@FDA, NDC) (more coming). Each source keeps its own licence. | ✓ | ✓ |
-| dvobject format with source, release, licence and checksum metadata | ✓ | ✓ |
-| Merge DrugBank with OnSIDES, TWOSIDES and HPO, and subset parsed DrugBank and OnSIDES datasets | ✓ | ✓ |
-| Documentation, vignettes and examples | ✓ | ✓ |
-| Community help on GitHub Discussions | ✓ | ✓ |
-| Cross-source matching: products, ingredients and salt forms joined across DrugBank, Health Canada, FDA and other registers |  | ✓ |
-| Licensed sources (for example DrugBank, under your own licence) and your private data loaded into PostgreSQL, with a licence gate per deployment |  | ✓ |
-| Your private data joined to public sources |  | ✓ |
-| Scheduled refresh when a source releases |  | ✓ |
-| Release-to-release comparison |  | ✓ |
-| Validation reports |  | ✓ |
-| DrugVerse Scope integration |  | ✓ |
-| Setup help and priority support |  | ✓ |
-
-**Stay updated**
-
-- Releases: on GitHub, Watch → Custom → Releases.
-- Announcements and questions:
-  <https://github.com/ropensci/dbparser/discussions>
-- Interstellar: <https://interstellar-egypt.com>
 
 ## Used in published research
 
@@ -244,8 +214,8 @@ View](https://CRAN.R-project.org/view=Epidemiology) and described in our
 
 | Package | Description | Links |
 |----|----|----|
-| [dbdataset](https://interstellar-egypt.github.io/dbdataset/) | Pre-parsed DrugBank datasets ready for analysis | [GitHub](https://github.com/interstellar-egypt/dbdataset) |
-| [covid19dbcand](https://github.com/interstellar-egypt/covid19dbcand) | COVID-19 drug candidate datasets | [GitHub](https://github.com/interstellar-egypt/covid19dbcand) |
+| [dbdataset](https://interstellar-sci.github.io/dbdataset/) | Pre-parsed DrugBank datasets ready for analysis | [GitHub](https://github.com/interstellar-sci/dbdataset) |
+| [covid19dbcand](https://github.com/interstellar-sci/covid19dbcand) | COVID-19 drug candidate datasets | [GitHub](https://github.com/interstellar-sci/covid19dbcand) |
 | [periscope2](https://periscopeapps.org/) | Shiny framework for interactive dashboards | [CRAN](https://cran.r-project.org/package=periscope2) |
 
 ## Citation
@@ -273,5 +243,55 @@ Please note that the `dbparser` project is released with a [Contributor
 Code of
 Conduct](https://docs.ropensci.org/dbparser/CODE_OF_CONDUCT.html). By
 contributing to this project, you agree to abide by its terms.
+
+## Support and services
+
+dbparser is maintained by [Interstellar](https://interstellar-sci.com).
+It is and will remain open source under the MIT licence: every parser
+for an open database is part of this package. Bug reports and feature
+requests are welcome in the [issue
+tracker](https://github.com/ropensci/dbparser/issues).
+
+For organisations that need more, Interstellar offers:
+
+- **dbparser Pro:** loads licensed sources (for example DrugBank, under
+  your own licence) and your private data into PostgreSQL, matches
+  products and ingredients across sources, with scheduled refresh,
+  release-to-release comparison and validation reports.
+- **Services:** custom parsing of additional or in-house data sources
+  and their integration into existing pipelines and databases, analysis
+  apps and training for life-science teams.
+
+> **Try DrugVerse Scope.** A free web tool built on dbparser by the same
+> team that shows drug and target information from public sources: one
+> page per drug or gene, with its mechanism, where it is approved
+> (Health Canada, FDA), its indications and safety signals, and the
+> source and version of each fact. Free Community account:
+> <https://interstellar-sci.com/signup> · Research use only.
+
+Contact: <info@interstellar-sci.com>
+
+|  | dbparser (free, open source) | dbparser Pro |
+|----|:--:|:--:|
+| Parsers: DrugBank XML (from your own download), OnSIDES, TWOSIDES, HPO, HGNC, Health Canada DPD, openFDA (Drugs@FDA, NDC), Open Targets, ChEMBL (more coming). Each source keeps its own licence. | ✓ | ✓ |
+| dvobject format with source, release, licence and checksum metadata | ✓ | ✓ |
+| Merge DrugBank with OnSIDES, TWOSIDES and HPO, and subset parsed DrugBank and OnSIDES datasets | ✓ | ✓ |
+| Documentation, vignettes and examples | ✓ | ✓ |
+| Community help on GitHub Discussions | ✓ | ✓ |
+| Cross-source matching: products, ingredients and salt forms joined across DrugBank, Health Canada, FDA and other registers |  | ✓ |
+| Licensed sources (for example DrugBank, under your own licence) and your private data loaded into PostgreSQL, with a licence gate per deployment |  | ✓ |
+| Your private data joined to public sources |  | ✓ |
+| Scheduled refresh when a source releases |  | ✓ |
+| Release-to-release comparison |  | ✓ |
+| Validation reports |  | ✓ |
+| DrugVerse Scope integration |  | ✓ |
+| Setup help and priority support |  | ✓ |
+
+**Stay updated**
+
+- Releases: on GitHub, Watch → Custom → Releases.
+- Announcements and questions:
+  <https://github.com/ropensci/dbparser/discussions>
+- Interstellar: <https://interstellar-sci.com>
 
 [![ropensci_footer](https://ropensci.org/public_images/github_footer.png)](https://ropensci.org)

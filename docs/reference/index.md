@@ -9,6 +9,8 @@ Parse public drug databases and converted them into dvobject
   options.
 - [`drug_node_options()`](https://docs.ropensci.org/dbparser/reference/drug_node_options.md)
   : returns drug node valid options.
+- [`parseChEMBL()`](https://docs.ropensci.org/dbparser/reference/parseChEMBL.md)
+  : Parse the ChEMBL SQLite Database
 - [`parseDrugBank()`](https://docs.ropensci.org/dbparser/reference/parseDrugBank.md)
   : parseDrugBank
 - [`parseHGNC()`](https://docs.ropensci.org/dbparser/reference/parseHGNC.md)
@@ -21,10 +23,33 @@ Parse public drug databases and converted them into dvobject
   : Parse the OnSIDES Core Relational Database
 - [`parseOpenFDA()`](https://docs.ropensci.org/dbparser/reference/parseOpenFDA.md)
   : Parse the openFDA Drugs@FDA and NDC Directory Downloads
+- [`parseOpenTargets()`](https://docs.ropensci.org/dbparser/reference/parseOpenTargets.md)
+  : Parse Open Targets Platform Datasets
 - [`parseTWOSIDES()`](https://docs.ropensci.org/dbparser/reference/parseTWOSIDES.md)
   : Parse the TWOSIDES Drug-Drug Interaction Database
 - [`references_node_options()`](https://docs.ropensci.org/dbparser/reference/references_node_options.md)
   : returns references node valid options.
+
+## Open Targets
+
+Read Open Targets Platform datasets, download them, and list the ones
+parseOpenTargets() reads
+
+- [`parseOpenTargets()`](https://docs.ropensci.org/dbparser/reference/parseOpenTargets.md)
+  : Parse Open Targets Platform Datasets
+- [`downloadOpenTargets()`](https://docs.ropensci.org/dbparser/reference/downloadOpenTargets.md)
+  : Download Open Targets Platform Datasets
+- [`opentargets_datasets()`](https://docs.ropensci.org/dbparser/reference/opentargets_datasets.md)
+  : Datasets parseOpenTargets() reads by default
+
+## ChEMBL
+
+Read a ChEMBL SQLite database and list the tables parseChEMBL() reads
+
+- [`parseChEMBL()`](https://docs.ropensci.org/dbparser/reference/parseChEMBL.md)
+  : Parse the ChEMBL SQLite Database
+- [`chembl_tables()`](https://docs.ropensci.org/dbparser/reference/chembl_tables.md)
+  : Tables parseChEMBL() reads
 
 ## Utility functions
 

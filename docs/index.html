@@ -16,8 +16,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Drugs Databases Parser">
-<meta name="description" content="Parses drug and gene databases from their downloaded files: the DrugBank XML database &lt;https://go.drugbank.com/&gt;, the OnSIDES and TWOSIDES adverse drug event databases, Human Phenotype Ontology (HPO) gene-phenotype associations, the HGNC gene nomenclature files, Health Canadas Drug Product Database (DPD) data extract, and the openFDA Drugs@FDA and NDC directory downloads. The parsed tables are returned in an R object called dvobject', which records the source release, licence and file hashes.">
-<meta property="og:description" content="Parses drug and gene databases from their downloaded files: the DrugBank XML database &lt;https://go.drugbank.com/&gt;, the OnSIDES and TWOSIDES adverse drug event databases, Human Phenotype Ontology (HPO) gene-phenotype associations, the HGNC gene nomenclature files, Health Canadas Drug Product Database (DPD) data extract, and the openFDA Drugs@FDA and NDC directory downloads. The parsed tables are returned in an R object called dvobject', which records the source release, licence and file hashes.">
+<meta name="description" content="Parses drug and gene databases from their downloaded files: the DrugBank XML database &lt;https://go.drugbank.com/&gt;, the OnSIDES and TWOSIDES adverse drug event databases, Human Phenotype Ontology (HPO) gene-phenotype associations, the HGNC gene nomenclature files, Health Canadas Drug Product Database (DPD) data extract, the openFDA Drugs@FDA and NDC directory downloads, the Open Targets Platform datasets &lt;https://platform.opentargets.org/&gt;, and the ChEMBL SQLite database &lt;https://www.ebi.ac.uk/chembl/&gt;. The parsed tables are returned in an R object called dvobject', which records the source release, licence and file hashes.">
+<meta property="og:description" content="Parses drug and gene databases from their downloaded files: the DrugBank XML database &lt;https://go.drugbank.com/&gt;, the OnSIDES and TWOSIDES adverse drug event databases, Human Phenotype Ontology (HPO) gene-phenotype associations, the HGNC gene nomenclature files, Health Canadas Drug Product Database (DPD) data extract, the openFDA Drugs@FDA and NDC directory downloads, the Open Targets Platform datasets &lt;https://platform.opentargets.org/&gt;, and the ChEMBL SQLite database &lt;https://www.ebi.ac.uk/chembl/&gt;. The parsed tables are returned in an R object called dvobject', which records the source release, licence and file hashes.">
 <meta property="og:image" content="https://docs.ropensci.org/dbparser/logo.png">
 </head>
 <body>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">dbparser</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,9 @@
     <li><a class="dropdown-item" href="articles/dbparser.html">Unlocking DrugBank: Parsing and Visualizing Mechanistic Data</a></li>
     <li><a class="dropdown-item" href="articles/drugbank_nside.html">Integrated Pharmacovigilance: Linking DrugBank, OnSIDES, and TWOSIDES</a></li>
     <li><a class="dropdown-item" href="articles/hpo_target_phenotypes.html">Anticipating On-Target Drug Effects with HPO Gene-Phenotype Data</a></li>
+    <li><a class="dropdown-item" href="articles/hgnc_gene_list.html">Clean a gene list with HGNC</a></li>
+    <li><a class="dropdown-item" href="articles/opentargets.html">Open Targets: drugs, mechanisms, targets and warnings</a></li>
+    <li><a class="dropdown-item" href="articles/chembl.html">ChEMBL: molecules, hierarchy, mechanisms and warnings</a></li>
     <li><a class="dropdown-item" href="articles/cett_mechanisms.html">Drug Mechanism Profiling with CETT Actions</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data structures</h6></li>
@@ -55,9 +58,11 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release notes</h6></li>
     <li><a class="dropdown-item" href="articles/dbparser_2_2.html">Introducing dbparser 2.2.0</a></li>
+    <li><a class="dropdown-item" href="articles/migrating_from_1x.html">Migrating from dbparser 1.x</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/interstellar-sci/dbparser.mcp">Use from Claude</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -98,7 +103,7 @@
 <div class="section level2">
 <h2 id="supported-databases">Supported Databases<a class="anchor" aria-label="anchor" href="#supported-databases"></a>
 </h2>
-<table style="width:100%;" class="table">
+<table style="width:99%;" class="table">
 <colgroup>
 <col width="16%">
 <col width="16%">
@@ -192,11 +197,35 @@
 <td>CC0-1.0</td>
 <td>2.3.0</td>
 </tr>
+<tr>
+<td><code><a href="reference/parseOpenTargets.html">parseOpenTargets()</a></code></td>
+<td><a href="https://platform.opentargets.org/" class="external-link">Open Targets Platform</a></td>
+<td>One folder per dataset of parquet files, as <code><a href="reference/downloadOpenTargets.html">downloadOpenTargets()</a></code> saves them (datasets listed by <code><a href="reference/opentargets_datasets.html">opentargets_datasets()</a></code>)</td>
+<td>One table per dataset, plus a child table per array column (e.g. <code>drug_molecule_tradeNames</code>, <code>transcript_exons</code>)</td>
+<td>CC0-1.0 (drug tables come from ChEMBL, CC-BY-SA-3.0)</td>
+<td>2.4.0</td>
+</tr>
+<tr>
+<td><code><a href="reference/parseChEMBL.html">parseChEMBL()</a></code></td>
+<td><a href="https://www.ebi.ac.uk/chembl/" class="external-link">ChEMBL</a></td>
+<td>
+<code>chembl_&lt;n&gt;.db</code>, or the <code>chembl_&lt;n&gt;_sqlite.tar.gz</code> it comes in</td>
+<td>
+<code>molecule_dictionary</code>, <code>molecule_hierarchy</code>, <code>molecule_synonyms</code>, <code>compound_structures</code>, <code>drug_mechanism</code>, <code>drug_warning</code>, <code>drug_warning_country</code>, <code>target_dictionary</code>, <code>target_components</code>, <code>component_sequences</code>, <code>component_class</code>, <code>protein_classification</code>
+</td>
+<td>CC-BY-SA-3.0</td>
+<td>2.4.0</td>
+</tr>
 </tbody>
 </table>
 <p>Each source keeps its own licence; check its terms before use. “Not stated” means the source’s own pages give no licence for the data; every parsed object records the source’s licence, terms page and requested citation (see <code><a href="reference/get_source_metadata.html">get_source_metadata()</a></code>).</p>
+<p><strong>Sample data.</strong> The Open Targets and ChEMBL parsers have no sample files inside dbparser. Small extracts of Open Targets 26.12 and ChEMBL 37, with their own licences, are in the <code>dbparser.data</code> package, on r-universe rather than CRAN:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"dbparser.data"</span>,</span>
+<span>                 repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://interstellar-sci.r-universe.dev"</span>, <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">dbparser.data</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dbparser.data/man/dbparser_data_path.html" class="external-link">dbparser_data_path</a></span><span class="op">(</span><span class="st">"chembl"</span>, <span class="st">"chembl_37_sample.db"</span><span class="op">)</span></span></code></pre></div>
 <p>The DrugBank XML is downloaded from <a href="https://go.drugbank.com/releases/latest" class="external-link">DrugBank</a> with a free <a href="https://go.drugbank.com/public_users/sign_up" class="external-link">account</a>; versions 5.1.0 through 5.1.12 have been tested. If you find errors with any DrugBank version, please submit an <a href="https://github.com/ropensci/dbparser/issues" class="external-link">issue</a>.</p>
-<p><strong>Tutorials:</strong> <a href="https://docs.ropensci.org/dbparser/articles/getting_started.html">Getting started</a>, and the worked examples on <a href="https://docs.ropensci.org/dbparser/articles/dbparser.html">DrugBank</a>, <a href="https://docs.ropensci.org/dbparser/articles/drugbank_nside.html">integrated pharmacovigilance</a> and <a href="https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html">HPO target phenotypes</a>.</p>
+<p><strong>Tutorials:</strong> <a href="https://docs.ropensci.org/dbparser/articles/getting_started.html">Getting started</a>, and the worked examples on <a href="https://docs.ropensci.org/dbparser/articles/dbparser.html">DrugBank</a>, <a href="https://docs.ropensci.org/dbparser/articles/drugbank_nside.html">integrated pharmacovigilance</a>, <a href="https://docs.ropensci.org/dbparser/articles/hpo_target_phenotypes.html">HPO target phenotypes</a>, <a href="https://docs.ropensci.org/dbparser/articles/opentargets.html">Open Targets</a> and <a href="https://docs.ropensci.org/dbparser/articles/chembl.html">ChEMBL</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
@@ -204,7 +233,7 @@
 <div class="section level3">
 <h3 id="parse-a-single-database">Parse a Single Database<a class="anchor" aria-label="anchor" href="#parse-a-single-database"></a>
 </h3>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/dbparser/">dbparser</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Parse DrugBank</span></span>
@@ -220,7 +249,7 @@
 <h3 id="integration-pipeline">Integration Pipeline<a class="anchor" aria-label="anchor" href="#integration-pipeline"></a>
 </h3>
 <p>The power of <code>dbparser</code> lies in its ability to chain parsers and mergers together. Here is how you can build a complete pharmacovigilance dataset:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/dbparser/">dbparser</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
@@ -244,21 +273,107 @@
 <h2 id="the-dvobject-structure">The dvobject Structure<a class="anchor" aria-label="anchor" href="#the-dvobject-structure"></a>
 </h2>
 <p>Every parser returns a <code>dvobject</code>: a named list of tibbles (DrugBank’s are nested in lists by section), with a <code>source_metadata</code> record of the source’s release, licence and file hashes. The tables and columns each parser returns are listed in <a href="https://docs.ropensci.org/dbparser/articles/dvobject_structures.html">dvobject structures by parser</a>.</p>
+<p>Coming from dbparser 1.x? DrugBank column names changed in 2.x (for example, <code>cett$targets$general_information</code> has <code>target_id</code> and <code>drugbank_id</code> where 1.x had <code>id</code> and <code>parent_key</code>); every renamed column is listed in <a href="https://docs.ropensci.org/dbparser/articles/migrating_from_1x.html">Migrating from 1.x</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="commercial-support-and-extensions">Commercial support and extensions<a class="anchor" aria-label="anchor" href="#commercial-support-and-extensions"></a>
+<h2 id="use-dbparser-from-claude">Use dbparser from Claude<a class="anchor" aria-label="anchor" href="#use-dbparser-from-claude"></a>
 </h2>
-<p>dbparser is free and open source, and it stays that way: every parser for an open database is part of this package.</p>
-<p>It is maintained by <a href="https://interstellar-egypt.com" class="external-link">Interstellar</a>, which also offers:</p>
+<p><a href="https://github.com/interstellar-sci/dbparser.mcp" class="external-link">dbparser.mcp</a> lets Claude Code and Claude Desktop parse and read your local database files through dbparser, with each dataset’s source, release and licence in every answer. Install:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"interstellar-sci/dbparser.mcp"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="used-in-published-research">Used in published research<a class="anchor" aria-label="anchor" href="#used-in-published-research"></a>
+</h2>
+<ul>
+<li>Hammoud Z, et al. (2025). Multipath2.0: extending multilayer reproducible pathway models with omics data. <em>Computer Methods and Programs in Biomedicine Update</em>. <a href="https://doi.org/10.1016/j.cmpbup.2025.100189" class="external-link">doi:10.1016/j.cmpbup.2025.100189</a>
+</li>
+<li>Su Y, et al. (2024). Multi-ancestry proteome-phenome-wide Mendelian randomization offers a comprehensive protein-disease atlas. <em>medRxiv</em> (preprint). <a href="https://doi.org/10.1101/2024.10.17.24315553" class="external-link">doi:10.1101/2024.10.17.24315553</a>
+</li>
+<li>Rischke S, et al. (2023). Machine learning identifies right index finger tenderness as key signal of DAS28-CRP based psoriatic arthritis activity. <em>Scientific Reports</em>. <a href="https://doi.org/10.1038/s41598-023-49574-4" class="external-link">doi:10.1038/s41598-023-49574-4</a>
+</li>
+<li>Namiot ED, et al. (2023). The international clinical trials registry platform (ICTRP): data integrity and the trends in clinical trials, diseases, and drugs. <em>Frontiers in Pharmacology</em>. <a href="https://doi.org/10.3389/fphar.2023.1228148" class="external-link">doi:10.3389/fphar.2023.1228148</a>
+</li>
+<li>Parolo S, et al. (2023). Single-cell-led drug repurposing for Alzheimer’s disease. <em>Scientific Reports</em>. <a href="https://doi.org/10.1038/s41598-023-27420-x" class="external-link">doi:10.1038/s41598-023-27420-x</a>
+</li>
+<li>Schubert NMA, et al. (2022). Transcriptome-guided identification of drugs for repurposing to treat age-related hearing loss. <em>Biomolecules</em>. <a href="https://doi.org/10.3390/biom12040498" class="external-link">doi:10.3390/biom12040498</a>
+</li>
+<li>Mercatelli D, et al. (2022). Detection of pan-cancer surface protein biomarkers via a network-based approach on transcriptomics data. <em>Briefings in Bioinformatics</em>. <a href="https://doi.org/10.1093/bib/bbac400" class="external-link">doi:10.1093/bib/bbac400</a>
+</li>
+<li>Yang C, et al. (2021). Mapping the landscape of synthetic lethal interactions in liver cancer. <em>Theranostics</em>. <a href="https://doi.org/10.7150/thno.63416" class="external-link">doi:10.7150/thno.63416</a>
+</li>
+<li>Pérez-Moraga R, et al. (2021). A COVID-19 drug repurposing strategy through quantitative homological similarities using a topological data analysis-based framework. <em>Pharmaceutics</em>. <a href="https://doi.org/10.3390/pharmaceutics13040488" class="external-link">doi:10.3390/pharmaceutics13040488</a>
+</li>
+<li>Hammoud Z, Kramer F (2020). Mulath: an R package to generate integrated reproducible pathway models. <em>Biology</em>. <a href="https://doi.org/10.3390/biology9120483" class="external-link">doi:10.3390/biology9120483</a>
+</li>
+</ul>
+<p>dbparser is listed in the <a href="https://CRAN.R-project.org/view=Epidemiology" class="external-link">CRAN Epidemiology Task View</a> and described in our <a href="https://doi.org/10.21105/joss.09950" class="external-link">JOSS paper</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="ecosystem">Ecosystem<a class="anchor" aria-label="anchor" href="#ecosystem"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Package</th>
+<th>Description</th>
+<th>Links</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://interstellar-sci.github.io/dbdataset/" class="external-link">dbdataset</a></td>
+<td>Pre-parsed DrugBank datasets ready for analysis</td>
+<td><a href="https://github.com/interstellar-sci/dbdataset" class="external-link">GitHub</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/interstellar-sci/covid19dbcand" class="external-link">covid19dbcand</a></td>
+<td>COVID-19 drug candidate datasets</td>
+<td><a href="https://github.com/interstellar-sci/covid19dbcand" class="external-link">GitHub</a></td>
+</tr>
+<tr>
+<td><a href="https://periscopeapps.org/" class="external-link">periscope2</a></td>
+<td>Shiny framework for interactive dashboards</td>
+<td><a href="https://cran.r-project.org/package=periscope2" class="external-link">CRAN</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<p>If you use <code>dbparser</code> in published research, please cite our JOSS paper:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>Ali et al., (<span class="dv">2026</span>). dbparser<span class="sc">:</span> An R Package <span class="cf">for</span> Parsing and Integrating</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>Pharmacological Databases. Journal of Open Source Software, <span class="dv">11</span>(<span class="dv">118</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="dv">9950</span>, https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.21105</span><span class="sc">/</span>joss.09950</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"dbparser"</span><span class="op">)</span></span></code></pre></div>
+<p>If you find <code>dbparser</code> useful, consider ⭐ starring the <a href="https://github.com/ropensci/dbparser" class="external-link">GitHub repository</a> and sharing it with colleagues.</p>
+</div>
+<div class="section level2">
+<h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
+</h2>
+<p>We welcome contributions! Please review our <a href="https://docs.ropensci.org/dbparser/CONTRIBUTING.html">Contributing Guide</a>.</p>
+<p>Please note that the <code>dbparser</code> project is released with a <a href="https://docs.ropensci.org/dbparser/CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+</div>
+<div class="section level2">
+<h2 id="support-and-services">Support and services<a class="anchor" aria-label="anchor" href="#support-and-services"></a>
+</h2>
+<p>dbparser is maintained by <a href="https://interstellar-sci.com" class="external-link">Interstellar</a>. It is and will remain open source under the MIT licence: every parser for an open database is part of this package. Bug reports and feature requests are welcome in the <a href="https://github.com/ropensci/dbparser/issues" class="external-link">issue tracker</a>.</p>
+<p>For organisations that need more, Interstellar offers:</p>
 <ul>
 <li>
 <strong>dbparser Pro:</strong> loads licensed sources (for example DrugBank, under your own licence) and your private data into PostgreSQL, matches products and ingredients across sources, with scheduled refresh, release-to-release comparison and validation reports.</li>
 <li>
-<strong>Services:</strong> data integration, custom sources, analysis apps and training for life-science teams.</li>
-<li>
-<strong>DrugVerse Scope:</strong> one sourced evidence page for any drug or target, built on dbparser.</li>
+<strong>Services:</strong> custom parsing of additional or in-house data sources and their integration into existing pipelines and databases, analysis apps and training for life-science teams.</li>
 </ul>
-<p>Questions or early access: <a href="mailto:info@interstellar-egypt.com" class="email">info@interstellar-egypt.com</a></p>
+<blockquote>
+<p><strong>Try DrugVerse Scope.</strong> A free web tool built on dbparser by the same team that shows drug and target information from public sources: one page per drug or gene, with its mechanism, where it is approved (Health Canada, FDA), its indications and safety signals, and the source and version of each fact. Free Community account: <a href="https://interstellar-sci.com/signup" class="external-link uri">https://interstellar-sci.com/signup</a> · Research use only.</p>
+</blockquote>
+<p>Contact: <a href="mailto:info@interstellar-sci.com" class="email">info@interstellar-sci.com</a></p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -272,7 +387,7 @@
 </tr></thead>
 <tbody>
 <tr>
-<td>Parsers: DrugBank XML (from your own download), OnSIDES, TWOSIDES, HPO, HGNC, Health Canada DPD, openFDA (<a href="mailto:Drugs@FDA" class="email">Drugs@FDA</a>, NDC) (more coming). Each source keeps its own licence.</td>
+<td>Parsers: DrugBank XML (from your own download), OnSIDES, TWOSIDES, HPO, HGNC, Health Canada DPD, openFDA (<a href="mailto:Drugs@FDA" class="email">Drugs@FDA</a>, NDC), Open Targets, ChEMBL (more coming). Each source keeps its own licence.</td>
 <td align="center">✓</td>
 <td align="center">✓</td>
 </tr>
@@ -338,83 +453,14 @@
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section level2">
-<h2 id="used-in-published-research">Used in published research<a class="anchor" aria-label="anchor" href="#used-in-published-research"></a>
-</h2>
+<p><strong>Stay updated</strong></p>
 <ul>
-<li>Hammoud Z, et al. (2025). Multipath2.0: extending multilayer reproducible pathway models with omics data. <em>Computer Methods and Programs in Biomedicine Update</em>. <a href="https://doi.org/10.1016/j.cmpbup.2025.100189" class="external-link">doi:10.1016/j.cmpbup.2025.100189</a>
+<li>Releases: on GitHub, Watch → Custom → Releases.</li>
+<li>Announcements and questions: <a href="https://github.com/ropensci/dbparser/discussions" class="external-link uri">https://github.com/ropensci/dbparser/discussions</a>
 </li>
-<li>Su Y, et al. (2024). Multi-ancestry proteome-phenome-wide Mendelian randomization offers a comprehensive protein-disease atlas. <em>medRxiv</em> (preprint). <a href="https://doi.org/10.1101/2024.10.17.24315553" class="external-link">doi:10.1101/2024.10.17.24315553</a>
-</li>
-<li>Rischke S, et al. (2023). Machine learning identifies right index finger tenderness as key signal of DAS28-CRP based psoriatic arthritis activity. <em>Scientific Reports</em>. <a href="https://doi.org/10.1038/s41598-023-49574-4" class="external-link">doi:10.1038/s41598-023-49574-4</a>
-</li>
-<li>Namiot ED, et al. (2023). The international clinical trials registry platform (ICTRP): data integrity and the trends in clinical trials, diseases, and drugs. <em>Frontiers in Pharmacology</em>. <a href="https://doi.org/10.3389/fphar.2023.1228148" class="external-link">doi:10.3389/fphar.2023.1228148</a>
-</li>
-<li>Parolo S, et al. (2023). Single-cell-led drug repurposing for Alzheimer’s disease. <em>Scientific Reports</em>. <a href="https://doi.org/10.1038/s41598-023-27420-x" class="external-link">doi:10.1038/s41598-023-27420-x</a>
-</li>
-<li>Schubert NMA, et al. (2022). Transcriptome-guided identification of drugs for repurposing to treat age-related hearing loss. <em>Biomolecules</em>. <a href="https://doi.org/10.3390/biom12040498" class="external-link">doi:10.3390/biom12040498</a>
-</li>
-<li>Mercatelli D, et al. (2022). Detection of pan-cancer surface protein biomarkers via a network-based approach on transcriptomics data. <em>Briefings in Bioinformatics</em>. <a href="https://doi.org/10.1093/bib/bbac400" class="external-link">doi:10.1093/bib/bbac400</a>
-</li>
-<li>Yang C, et al. (2021). Mapping the landscape of synthetic lethal interactions in liver cancer. <em>Theranostics</em>. <a href="https://doi.org/10.7150/thno.63416" class="external-link">doi:10.7150/thno.63416</a>
-</li>
-<li>Pérez-Moraga R, et al. (2021). A COVID-19 drug repurposing strategy through quantitative homological similarities using a topological data analysis-based framework. <em>Pharmaceutics</em>. <a href="https://doi.org/10.3390/pharmaceutics13040488" class="external-link">doi:10.3390/pharmaceutics13040488</a>
-</li>
-<li>Hammoud Z, Kramer F (2020). Mulath: an R package to generate integrated reproducible pathway models. <em>Biology</em>. <a href="https://doi.org/10.3390/biology9120483" class="external-link">doi:10.3390/biology9120483</a>
+<li>Interstellar: <a href="https://interstellar-sci.com" class="external-link uri">https://interstellar-sci.com</a>
 </li>
 </ul>
-<p>dbparser is listed in the <a href="https://CRAN.R-project.org/view=Epidemiology" class="external-link">CRAN Epidemiology Task View</a> and described in our <a href="https://doi.org/10.21105/joss.09950" class="external-link">JOSS paper</a>.</p>
-</div>
-<div class="section level2">
-<h2 id="ecosystem">Ecosystem<a class="anchor" aria-label="anchor" href="#ecosystem"></a>
-</h2>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr>
-<th>Package</th>
-<th>Description</th>
-<th>Links</th>
-</tr></thead>
-<tbody>
-<tr>
-<td><a href="https://interstellar-egypt.github.io/dbdataset/" class="external-link">dbdataset</a></td>
-<td>Pre-parsed DrugBank datasets ready for analysis</td>
-<td><a href="https://github.com/interstellar-egypt/dbdataset" class="external-link">GitHub</a></td>
-</tr>
-<tr>
-<td><a href="https://github.com/interstellar-egypt/covid19dbcand" class="external-link">covid19dbcand</a></td>
-<td>COVID-19 drug candidate datasets</td>
-<td><a href="https://github.com/interstellar-egypt/covid19dbcand" class="external-link">GitHub</a></td>
-</tr>
-<tr>
-<td><a href="https://periscopeapps.org/" class="external-link">periscope2</a></td>
-<td>Shiny framework for interactive dashboards</td>
-<td><a href="https://cran.r-project.org/package=periscope2" class="external-link">CRAN</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
-</h2>
-<p>If you use <code>dbparser</code> in published research, please cite our JOSS paper:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Ali et al., (<span class="dv">2026</span>). dbparser<span class="sc">:</span> An R Package <span class="cf">for</span> Parsing and Integrating</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>Pharmacological Databases. Journal of Open Source Software, <span class="dv">11</span>(<span class="dv">118</span>),</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="dv">9950</span>, https<span class="sc">:</span><span class="er">//</span>doi.org<span class="sc">/</span><span class="fl">10.21105</span><span class="sc">/</span>joss<span class="fl">.09950</span></span></code></pre></div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"dbparser"</span><span class="op">)</span></span></code></pre></div>
-<p>If you find <code>dbparser</code> useful, consider ⭐ starring the <a href="https://github.com/ropensci/dbparser" class="external-link">GitHub repository</a> and sharing it with colleagues.</p>
-</div>
-<div class="section level2">
-<h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
-</h2>
-<p>We welcome contributions! Please review our <a href="https://docs.ropensci.org/dbparser/CONTRIBUTING.html">Contributing Guide</a>.</p>
-<p>Please note that the <code>dbparser</code> project is released with a <a href="https://docs.ropensci.org/dbparser/CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 <p><a href="https://ropensci.org" class="external-link"><img src="https://ropensci.org/public_images/github_footer.png" alt="ropensci_footer"></a></p>
 </div>
 </div>

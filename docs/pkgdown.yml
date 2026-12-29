@@ -1,15 +1,19 @@
-pandoc: '3.10'
+pandoc: '3.15'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   cett_mechanisms: cett_mechanisms.html
+  articles/chembl: chembl.html
   dbparser_2_2: dbparser_2_2.html
   articles/dbparser: dbparser.html
   articles/drugbank_nside: drugbank_nside.html
   articles/dvobject_structures: dvobject_structures.html
   getting_started: getting_started.html
+  articles/hgnc_gene_list: hgnc_gene_list.html
   articles/hpo_target_phenotypes: hpo_target_phenotypes.html
-last_built: 2026-11-07T20:12Z
+  articles/migrating_from_1x: migrating_from_1x.html
+  articles/opentargets: opentargets.html
+last_built: 2026-12-29T05:35Z
 urls:
   reference: https://docs.ropensci.org/dbparser/reference
   article: https://docs.ropensci.org/dbparser/articles

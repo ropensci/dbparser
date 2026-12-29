@@ -1,0 +1,138 @@
+---
+title: "ChEMBL: molecules, hierarchy, mechanisms and warnings"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{ChEMBL: molecules, hierarchy, mechanisms and warnings}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+has_sample <- requireNamespace("dbparser.data", quietly = TRUE) &&
+  requireNamespace("DBI", quietly = TRUE) &&
+  requireNamespace("RSQLite", quietly = TRUE)
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>",
+  message  = FALSE,
+  eval     = has_sample
+)
+```
+
+`parseChEMBL()` reads a [ChEMBL](https://www.ebi.ac.uk/chembl/) SQLite
+release into a `dvobject`: molecules and their hierarchy, synonyms and
+structures, mechanisms of action, targets with their components and protein
+classes, and drug warnings. ChEMBL is returned as it is: no value is copied
+from a parent molecule to its salts or forms, or back.
+
+## The sample data
+
+dbparser ships no ChEMBL data. A small extract of ChEMBL 37 (eleven drugs and
+the molecules ChEMBL links to them, about 230 KB) is in the `dbparser.data`
+package, on r-universe rather than CRAN, under ChEMBL's own licence
+(CC BY-SA 3.0):
+
+```{r, eval = FALSE}
+install.packages("dbparser.data",
+                 repos = c("https://interstellar-sci.r-universe.dev", getOption("repos")))
+install.packages(c("DBI", "RSQLite"))
+```
+
+```{r}
+library(dbparser)
+sample_db <- dbparser.data::dbparser_data_path("chembl", "chembl_37_sample.db")
+chembl    <- parseChEMBL(sample_db, retrieved_at = "2026-12-28")
+names(chembl)
+```
+
+For a full release, download `chembl_<n>_sqlite.tar.gz` from ChEMBL's
+[releases folder](https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/)
+and pass the extracted `.db` file, or the tarball itself. The chembl_37
+database is about 30 GB once extracted; parsing it took about three minutes
+and 2.6 GB of memory on a laptop.
+
+```{r, eval = FALSE}
+chembl <- parseChEMBL("chembl_37/chembl_37_sqlite/chembl_37.db")
+```
+
+## Molecules and their hierarchy
+
+ChEMBL links each salt or form to its parent in `molecule_hierarchy`, by
+`molregno`. A small helper turns `molregno` into ChEMBL IDs:
+
+```{r}
+molecules <- chembl$molecule_dictionary
+id_of <- function(molregno) molecules$chembl_id[match(molregno, molecules$molregno)]
+
+hierarchy <- data.frame(
+  molecule = id_of(chembl$molecule_hierarchy$molregno),
+  name     = molecules$pref_name[match(chembl$molecule_hierarchy$molregno, molecules$molregno)],
+  parent   = id_of(chembl$molecule_hierarchy$parent_molregno),
+  active   = id_of(chembl$molecule_hierarchy$active_molregno))
+hierarchy[hierarchy$molecule != hierarchy$parent | hierarchy$molecule != hierarchy$active, ]
+```
+
+Abiraterone acetate is its own parent in chembl_37, with abiraterone as its
+active form. The parser keeps that as ChEMBL records it.
+
+## Trade names stay where ChEMBL puts them
+
+Deutetrabenazine's parent is tetrabenazine, but the trade names are on each
+molecule's own `molregno`:
+
+```{r}
+synonyms <- chembl$molecule_synonyms
+trade    <- synonyms[synonyms$syn_type == "TRADE_NAME", ]
+trade$molecule <- id_of(trade$molregno)
+trade[trade$molecule %in% c("CHEMBL117785", "CHEMBL3137326"), c("molecule", "synonyms")]
+```
+
+## Withdrawals
+
+Withdrawals come from ChEMBL's structured `drug_warning` columns, never from
+the free-text description. `drug_warning_country` has one row per warning and
+country:
+
+```{r}
+countries <- chembl$drug_warning_country
+withdrawn <- countries[countries$warning_type == "Withdrawn", ]
+withdrawn$molecule <- id_of(withdrawn$molregno)
+unique(withdrawn[, c("molecule", "country", "warning_year")])
+```
+
+## Mechanisms, targets and protein classes
+
+```{r}
+mechanisms <- chembl$drug_mechanism
+mechanisms$molecule <- id_of(mechanisms$molregno)
+mechanisms$target   <- chembl$target_dictionary$pref_name[
+  match(mechanisms$tid, chembl$target_dictionary$tid)]
+mechanisms[, c("molecule", "mechanism_of_action", "action_type", "target")]
+```
+
+A target's components carry protein classes, which form a tree. The class
+path of HER2 (UniProt P04626), trastuzumab's target:
+
+```{r}
+classes   <- chembl$protein_classification
+component <- chembl$component_sequences$component_id[chembl$component_sequences$accession == "P04626"]
+id   <- chembl$component_class$protein_class_id[chembl$component_class$component_id == component]
+path <- character()
+while (length(id) == 1L && !is.na(id)) {
+  path <- c(classes$pref_name[classes$protein_class_id == id], path)
+  id   <- classes$parent_id[classes$protein_class_id == id]
+}
+path
+```
+
+## Release, licence and attribution
+
+The release and its date are read from the database's `version` table. ChEMBL
+asks that its IDs are kept and its release shown; the metadata carries the
+attribution sentence ChEMBL gives:
+
+```{r}
+meta <- get_source_metadata(chembl)
+meta[, c("source", "release", "release_date", "licence")]
+meta$attribution
+```
