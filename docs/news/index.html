@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dbparser</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,6 +25,9 @@
     <li><a class="dropdown-item" href="../articles/dbparser.html">Unlocking DrugBank: Parsing and Visualizing Mechanistic Data</a></li>
     <li><a class="dropdown-item" href="../articles/drugbank_nside.html">Integrated Pharmacovigilance: Linking DrugBank, OnSIDES, and TWOSIDES</a></li>
     <li><a class="dropdown-item" href="../articles/hpo_target_phenotypes.html">Anticipating On-Target Drug Effects with HPO Gene-Phenotype Data</a></li>
+    <li><a class="dropdown-item" href="../articles/hgnc_gene_list.html">Clean a gene list with HGNC</a></li>
+    <li><a class="dropdown-item" href="../articles/opentargets.html">Open Targets: drugs, mechanisms, targets and warnings</a></li>
+    <li><a class="dropdown-item" href="../articles/chembl.html">ChEMBL: molecules, hierarchy, mechanisms and warnings</a></li>
     <li><a class="dropdown-item" href="../articles/cett_mechanisms.html">Drug Mechanism Profiling with CETT Actions</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Data structures</h6></li>
@@ -32,8 +35,10 @@
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Release notes</h6></li>
     <li><a class="dropdown-item" href="../articles/dbparser_2_2.html">Introducing dbparser 2.2.0</a></li>
+    <li><a class="dropdown-item" href="../articles/migrating_from_1x.html">Migrating from dbparser 1.x</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/interstellar-sci/dbparser.mcp">Use from Claude</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/ropensci/dbparser" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
@@ -49,7 +54,45 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.3.0" id="dbparser-230">dbparser 2.3.0<a class="anchor" aria-label="anchor" href="#dbparser-230"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.4.0" id="dbparser-240">dbparser 2.4.0<a class="anchor" aria-label="anchor" href="#dbparser-240"></a></h2>
+<div class="section level3">
+<h3 id="new-features-2-4-0">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-2-4-0"></a></h3>
+<ul><li>New <code><a href="../reference/parseOpenTargets.html">parseOpenTargets()</a></code> reads data from the Open Targets Platform.</li>
+<li>New <code><a href="../reference/downloadOpenTargets.html">downloadOpenTargets()</a></code> downloads that data, and <code><a href="../reference/opentargets_datasets.html">opentargets_datasets()</a></code> lists what can be read.</li>
+<li>New <code><a href="../reference/parseChEMBL.html">parseChEMBL()</a></code> reads a ChEMBL database.</li>
+<li>New <code><a href="../reference/chembl_tables.html">chembl_tables()</a></code> lists the ChEMBL tables that are read.</li>
+<li>New article shows how to use ChEMBL data.</li>
+<li>Sample data for both sources is in the new <code>dbparser.data</code> package, installed from <a href="https://interstellar-sci.r-universe.dev" class="external-link uri">https://interstellar-sci.r-universe.dev</a>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-2-4-0">DOCUMENTATION<a class="anchor" aria-label="anchor" href="#documentation-2-4-0"></a></h3>
+<ul><li>New articles on the package website for Open Targets and ChEMBL, and a “New in 2.4.0” section in the Getting started vignette.</li>
+<li>The README’s commercial section is now “Support and services”, placed last, and lists Open Targets and ChEMBL among the parsers.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-2-4-0">OTHER CHANGES<a class="anchor" aria-label="anchor" href="#other-changes-2-4-0"></a></h3>
+<ul><li>Package checks now run on Linux, macOS and Windows.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.3.1" id="dbparser-231">dbparser 2.3.1<a class="anchor" aria-label="anchor" href="#dbparser-231"></a></h2>
+<div class="section level3">
+<h3 id="licensing-2-3-1">LICENSING<a class="anchor" aria-label="anchor" href="#licensing-2-3-1"></a></h3>
+<ul><li>Copyright holder in LICENSE is now Interstellar for Consultation Services; authors are unchanged.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-2-3-1">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-2-3-1"></a></h3>
+<ul><li>
+<code>chromosome_location</code> in the CETT polypeptide tables (targets, enzymes, carriers, transporters) is now parsed; it was always NA (<a href="https://github.com/ropensci/dbparser/issues/220" class="external-link">#220</a>, thanks Chen-Yang Su).</li>
+<li>A DrugBank table whose node no record has (for example salts, SNP effects or carriers) is now a zero-row tibble with its expected columns, instead of an empty 0 x 0 tibble.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-2-3-1">DOCUMENTATION<a class="anchor" aria-label="anchor" href="#documentation-2-3-1"></a></h3>
+<ul><li>New article “Migrating from 1.x” lists every DrugBank column renamed in 2.x (for example <code>cett$targets$general_information</code> has <code>target_id</code> and <code>drugbank_id</code>, not 1.x’s <code>id</code> and <code>parent_key</code>), generated by comparing the 1.2.0 and current parsers on the bundled sample records. Linked from the README.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.3.0" id="dbparser-230">dbparser 2.3.0<a class="anchor" aria-label="anchor" href="#dbparser-230"></a></h2><p class="text-muted">CRAN release: 2026-11-08</p>
 <div class="section level3">
 <h3 id="new-features-2-3-0">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-2-3-0"></a></h3>
 <ul><li>
@@ -200,7 +243,7 @@
 <ul><li>Replaced “-” with “_” in tibbles column names (<a href="https://github.com/ropensci/dbparser/issues/111" class="external-link">#111</a>)</li>
 <li>Renamed “primary_key” to “drugbank_id” in parsed drugs “general_information” tibble (<a href="https://github.com/ropensci/dbparser/issues/111" class="external-link">#111</a>)</li>
 <li>Replaced “parent_key” keywords in different tibbles column names with original parent name (<a href="https://github.com/ropensci/dbparser/issues/111" class="external-link">#111</a>)</li>
-<li>Updated Vignette to use interactive <a href="https://canvasxpress.org" class="external-link">canvasXpress</a> package plots</li>
+<li>Updated Vignette to use interactive <a href="https://www.canvasxpress.org/" class="external-link">canvasXpress</a> package plots</li>
 </ul><hr></div>
 </div>
     <div class="section level2">

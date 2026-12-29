@@ -1,0 +1,138 @@
+---
+title: "Open Targets: drugs, mechanisms, targets and warnings"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Open Targets: drugs, mechanisms, targets and warnings}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+has_sample <- requireNamespace("dbparser.data", quietly = TRUE) &&
+  requireNamespace("arrow", quietly = TRUE) &&
+  requireNamespace("tidyr", quietly = TRUE)
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>",
+  message  = FALSE,
+  eval     = has_sample
+)
+```
+
+`parseOpenTargets()` reads the [Open Targets Platform](https://platform.opentargets.org/)
+datasets, which come as folders of parquet files, into a `dvobject`. Each
+dataset becomes one table. Fields that hold a list of values (a drug's trade
+names, a target's synonyms) become their own tables, linked back to the
+record they belong to. Records with no values for a field add no rows. No
+value is changed, renamed or joined across datasets.
+
+## The sample data
+
+dbparser ships no Open Targets data. A small extract of release 26.12 (15
+drugs and what they link to, about 570 KB) is in the `dbparser.data`
+package, on r-universe rather than CRAN. Reading parquet needs the `arrow`
+package, and flattening needs `tidyr`:
+
+```{r, eval = FALSE}
+install.packages("dbparser.data",
+                 repos = c("https://interstellar-sci.r-universe.dev", getOption("repos")))
+install.packages(c("arrow", "tidyr"))
+```
+
+`opentargets_datasets()` lists the datasets the parser reads. Here we read
+five of them:
+
+```{r}
+library(dbparser)
+opentargets_datasets()
+
+sample_dir <- dbparser.data::dbparser_data_path("opentargets", "26.12")
+ot <- parseOpenTargets(
+  sample_dir,
+  datasets     = c("drug_molecule", "drug_mechanism_of_action", "drug_warning",
+                   "target", "target_safety_event"),
+  release      = "26.12",
+  release_date = "2026-12-03")
+names(ot)
+names(ot$drug_molecule)
+```
+
+## Full releases
+
+`downloadOpenTargets()` copies datasets from the Platform's public bucket
+into a local folder. The full 26.12 release of the 14 datasets is about
+100 MB on disk; parsing all of it took about five minutes and 8 GB of memory
+on a laptop, so read only the datasets you need.
+
+```{r, eval = FALSE}
+downloadOpenTargets("ot_26.12", release = "26.12",
+                    datasets = c("drug_molecule", "drug_mechanism_of_action"))
+ot <- parseOpenTargets("ot_26.12", release = "26.12")
+```
+
+## Drugs and their trade names
+
+```{r}
+drugs <- ot$drug_molecule$drug_molecule
+drugs[, c("id", "name", "drugType", "parentId", "maximumClinicalStage")]
+```
+
+Trade names are a child table, keyed by `drug_molecule_id`:
+
+```{r}
+trade <- ot$drug_molecule$drug_molecule_tradeNames
+trade[trade$drug_molecule_id %in% c("CHEMBL117785", "CHEMBL3137326"), ]
+```
+
+Nusinersen (CHEMBL3301572) has no trade names in this release, so it has no
+rows in that table:
+
+```{r}
+"CHEMBL3301572" %in% trade$drug_molecule_id
+```
+
+## Mechanisms and their targets
+
+A mechanism has no unique ID of its own in the source, so the parser numbers
+the rows (`surrogate_id`) and its child tables point to that number:
+
+```{r}
+mechanisms <- ot$drug_mechanism_of_action$drug_mechanism_of_action
+targets    <- ot$drug_mechanism_of_action$drug_mechanism_of_action_targets
+genes      <- ot$target$target
+
+acts_on <- merge(mechanisms[, c("surrogate_id", "mechanismOfAction", "actionType")],
+                 targets, by.x = "surrogate_id", by.y = "drug_mechanism_of_action_id")
+acts_on$symbol <- genes$approvedSymbol[match(acts_on$targets, genes$id)]
+head(acts_on[, c("mechanismOfAction", "actionType", "symbol")], 8)
+```
+
+## Drug warnings
+
+Withdrawals and boxed warnings come with their country and year as separate
+columns:
+
+```{r}
+warnings <- ot$drug_warning$drug_warning
+warnings[, c("warningType", "toxicityClass", "country", "year")]
+```
+
+## Target safety events
+
+```{r}
+events <- ot$target_safety_event$target_safety_event
+head(events[, c("targetId", "event", "datasource")])
+```
+
+## Release, licence and attribution
+
+The release and its date are not in the files, so they are passed to the
+parser. The Platform data are marked CC0 1.0; the drug datasets come from
+ChEMBL, which is licensed CC BY-SA 3.0 (see the
+[Open Targets licence page](https://platform-docs.opentargets.org/licence)).
+
+```{r}
+meta <- get_source_metadata(ot)
+meta[, c("source", "release", "release_date", "licence")]
+cat(strwrap(meta$attribution), sep = "\n")
+```

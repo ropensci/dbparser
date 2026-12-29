@@ -129,6 +129,9 @@ flow](https://guides.github.com/introduction/flow/) for development.
     - Check your code with
       [`devtools::check()`](https://devtools.r-lib.org/reference/check.html)
       and aim for 0 errors and warnings.
-5.  Commit and push your changes.
+5.  Commit and push your changes. Maintainers: install the commit guard
+    once per clone (git config core.hooksPath tools/githooks); it
+    refuses internal files, AI session links, secret patterns and names
+    listed in tools/internal_names.txt.
 6.  Submit a [pull
     request](https://guides.github.com/activities/forking/#making-a-pull-request).

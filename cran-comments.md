@@ -1,60 +1,59 @@
-## Resubmission
-
-This is a resubmission. In this version I have:
-
-* Fixed an invalid relative link (drugbank_nside.html) in a vignette; links to
-  articles that moved to the package website are now absolute URLs.
-
 ## Maintainer email
 
-The maintainer email changes from moh_fcis@yahoo.com to
-mohammed.ali@interstellar-egypt.com; the old address will confirm.
+The maintainer email changes from mohammed.ali@interstellar-egypt.com to
+mohammed.ali@interstellar-sci.com (the organisation's new domain); the old
+address will confirm.
 
 ## Submission
 
-This is a minor release (2.2.1 -> 2.3.0). It adds parsers for the Human Phenotype
-Ontology (HPO) gene-phenotype associations, the HGNC gene nomenclature files,
-Health Canada's Drug Product Database and the openFDA
-Drugs@FDA and NDC directory downloads; records source metadata on every
-parsed object; and fixes zip inputs being extracted next to the input file
-(for the bundled example, into the installed package). Examples, tests and
-vignettes use small bundled files only and download nothing.
+This is a minor release (2.3.0 -> 2.4.0). It adds two parsers:
+
+* `parseOpenTargets()` for the Open Targets Platform datasets (parquet), and
+* `parseChEMBL()` for the ChEMBL SQLite database.
+
+Both read files the user has downloaded. Their packages (`arrow` and `tidyr`;
+`DBI` and `RSQLite`) are in Suggests, and each parser stops with a clear
+message when they are missing. Examples, tests and vignettes download
+nothing.
+
+It also carries the unreleased 2.3.1 changes: the copyright holder line in
+LICENSE, two DrugBank parsing fixes, and a migration article on the package
+website.
+
+## Suggested package not on CRAN
+
+`dbparser.data` (in Suggests) holds small sample extracts of Open Targets and
+ChEMBL under their own licences (CC0 1.0; CC BY-SA 3.0). It is kept out of
+dbparser so that dbparser stays MIT with no third-party data. It is published
+on r-universe and named in `Additional_repositories`
+(https://interstellar-sci.r-universe.dev). Every test that uses it calls
+`skip_if_not_installed("dbparser.data")`, and the vignette chunks that use it
+run only when it is installed.
 
 ## Test environments
 
-* local macOS 27.2 (aarch64), R 4.6.1: 0 errors | 0 warnings | 1 note
-  (new maintainer)
-* win-builder, R-devel: 0 errors | 0 warnings | 1 note (new maintainer)
-* win-builder, R-release: 0 errors | 0 warnings | 1 note (new maintainer)
-* win-builder, R-oldrelease: 0 errors | 0 warnings | 1 note (new maintainer)
-* macOS builder (mac.r-project.org): not usable; on 2026-11-07 every upload
-  was refused with HTTP 502, and on 2026-11-08 the check stopped at
-  "checking package dependencies" because the builder had none of the CRAN
-  Imports installed (data.table, dplyr, jsonlite, ...). macOS is covered by
-  the local check and R-hub.
-* R-hub (GitHub Actions), R-devel: linux, windows, macos, macos-arm64: Status OK on all four
+* local macOS 27.2 (aarch64), R 4.6.1, `R CMD check --as-cran`: see below
+* GitHub Actions (r-lib/actions check-standard, `--as-cran`): macOS release,
+  Windows release, Ubuntu devel, release and oldrel-1: RESULT
+* win-builder, R-devel: RESULT
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
 * checking CRAN incoming feasibility ... NOTE
-  New maintainer: Mohammed Ali <mohammed.ali@interstellar-egypt.com>
-  Old maintainer(s): Mohammed Ali <moh_fcis@yahoo.com>
+  New maintainer: Mohammed Ali <mohammed.ali@interstellar-sci.com>
+  Old maintainer(s): Mohammed Ali <mohammed.ali@interstellar-egypt.com>
 
   The maintainer's email changes, as stated above.
 
+  Suggests or Enhances not in mainstream repositories: dbparser.data
+  Availability using Additional_repositories specification: see above.
+
 ## URLs
 
-canada.ca may reject automated HTTP/2 requests; the URL is valid in a browser.
-
-## Installed size
-
-The installed package is 2.6 MB. During development it had grown to
-14 MB, of which 11.7 MB was three vignettes with interactive charts; these
-are now articles on the package website only (pkgdown), and a short
-chart-free vignette replaces them on CRAN. 2.2.1 shows no installed-size
-note on any CRAN check flavor.
+canada.ca and www.ebi.ac.uk may reject or briefly fail automated requests;
+the URLs are valid in a browser.
 
 ## Reverse dependencies
 

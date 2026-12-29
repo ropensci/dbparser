@@ -25,7 +25,7 @@ navbar:
       href: news/index.html
     claude:
       text: Use from Claude
-      href: https://github.com/interstellar-egypt/dbparser.mcp
+      href: https://github.com/interstellar-sci/dbparser.mcp
     github:
       icon: fab fa-github
       href: https://github.com/ropensci/dbparser
@@ -43,6 +43,8 @@ articles:
   - articles/drugbank_nside
   - articles/hpo_target_phenotypes
   - articles/hgnc_gene_list
+  - articles/opentargets
+  - articles/chembl
   - cett_mechanisms
 - title: "Data structures"
   navbar: "Data structures"
@@ -59,6 +61,17 @@ reference:
   desc: "Parse public drug databases and converted them into dvobject"
   contents:
    - has_concept("parsers")
+- title: "Open Targets"
+  desc: "Read Open Targets Platform datasets, download them, and list the ones parseOpenTargets() reads"
+  contents:
+    - parseOpenTargets
+    - downloadOpenTargets
+    - opentargets_datasets
+- title: "ChEMBL"
+  desc: "Read a ChEMBL SQLite database and list the tables parseChEMBL() reads"
+  contents:
+    - parseChEMBL
+    - chembl_tables
 - title: "Utility functions"
   desc: "Different functions to handle dvobject"
   contents:

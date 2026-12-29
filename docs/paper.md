@@ -327,43 +327,41 @@ Performance is achieved through streaming XML parsing via `xml2`
 \[@wickham2023xml2\] and high-speed CSV parsing via
 [`data.table::fread()`](https://rdrr.io/pkg/data.table/man/fread.html)
 \[@dowle2023datatable\]. Typical parsing times on commodity hardware
-(8-core CPU, 16GB RAM): DrugBank full XML (~2.5GB) completes in
-approximately 3-5 minutes; OnSIDES (~500MB total) parses in under 30
-seconds; TWOSIDES (~1.2GB) completes in approximately 1 minute.
+(8-core CPU, 16GB RAM): DrugBank full XML (\~2.5GB) completes in
+approximately 3-5 minutes; OnSIDES (\~500MB total) parses in under 30
+seconds; TWOSIDES (\~1.2GB) completes in approximately 1 minute.
 
 ## Example Workflow: Anticoagulant Side Effect Analysis
 
-``` r
-
-library(dbparser)
-library(dplyr)
-
-# Parse and integrate databases
-drugbank_db <- parseDrugBank("drugbank_all_full_database.xml")
-onsides_db <- parseOnSIDES("onsides_v2.0.0/")
-
-# Chain merge operations for integrated analysis
-merged_db <- drugbank_db %>%
-  merge_drugbank_onsides(onsides_db)
-
-# Identify anticoagulant drugs via therapeutic category
-anticoagulant_ids <- merged_db$drugbank$drugs$categories %>%
-  filter(category == "Anticoagulants") %>%
-  pull(drugbank_id)
-
-# Analyze side effect frequencies from integrated data
-side_effects <- merged_db$integrated_data$drugbank_onsides %>%
-  filter(drugbank_id %in% anticoagulant_ids) %>%
-  count(meddra_name, sort = TRUE)
-
-head(side_effects, 5)
-#>            meddra_name frequency
-#> 1          Haemorrhage       847
-#> 2             Anaemia       623
-#> 3   Thrombocytopenia       412
-#> 4          Ecchymosis       389
-#> 5           Epistaxis       356
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dbparser`](https://docs.ropensci.org/dbparser/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+\
+`# Parse and integrate databases`\
+`drugbank_db`` ``<-`` `[`parseDrugBank`](https://docs.ropensci.org/dbparser/reference/parseDrugBank.md)`(``"drugbank_all_full_database.xml"``)`\
+`onsides_db`` ``<-`` `[`parseOnSIDES`](https://docs.ropensci.org/dbparser/reference/parseOnSIDES.md)`(``"onsides_v2.0.0/"``)`\
+\
+`# Chain merge operations for integrated analysis`\
+`merged_db`` ``<-`` ``drugbank_db`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`merge_drugbank_onsides`](https://docs.ropensci.org/dbparser/reference/merge_drugbank_onsides.md)`(``onsides_db``)`\
+\
+`# Identify anticoagulant drugs via therapeutic category`\
+`anticoagulant_ids`` ``<-`` ``merged_db``$``drugbank``$``drugs``$``categories`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``category`` ``==`` ``"Anticoagulants"``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`pull`](https://dplyr.tidyverse.org/reference/pull.html)`(``drugbank_id``)`\
+\
+`# Analyze side effect frequencies from integrated data`\
+`side_effects`` ``<-`` ``merged_db``$``integrated_data``$``drugbank_onsides`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``drugbank_id`` `[`%in%`](https://rdrr.io/r/base/match.html)` ``anticoagulant_ids``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`count`](https://dplyr.tidyverse.org/reference/count.html)`(``meddra_name``, sort ``=`` ``TRUE``)`\
+\
+[`head`](https://rdrr.io/r/utils/head.html)`(``side_effects``, ``5``)`\
+`#>            meddra_name frequency`\
+`#> 1          Haemorrhage       847`\
+`#> 2             Anaemia       623`\
+`#> 3   Thrombocytopenia       412`\
+`#> 4          Ecchymosis       389`\
+`#> 5           Epistaxis       356`
 
 This analysis validates against known clinical findings—hemorrhagic
 events represent the primary safety concern for anticoagulant therapy

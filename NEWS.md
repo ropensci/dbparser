@@ -1,3 +1,27 @@
+# dbparser 2.4.0
+
+## NEW FEATURES
+
+*   New `parseOpenTargets()` reads data from the Open Targets Platform.
+*   New `downloadOpenTargets()` downloads that data, and
+    `opentargets_datasets()` lists what can be read.
+*   New `parseChEMBL()` reads a ChEMBL database.
+*   New `chembl_tables()` lists the ChEMBL tables that are read.
+*   New article shows how to use ChEMBL data.
+*   Sample data for both sources is in the new `dbparser.data` package,
+    installed from https://interstellar-sci.r-universe.dev.
+
+## DOCUMENTATION
+
+*   New articles on the package website for Open Targets and ChEMBL, and a
+    "New in 2.4.0" section in the Getting started vignette.
+*   The README's commercial section is now "Support and services", placed
+    last, and lists Open Targets and ChEMBL among the parsers.
+
+## OTHER CHANGES
+
+*   Package checks now run on Linux, macOS and Windows.
+
 # dbparser 2.3.1
 
 ## LICENSING
@@ -198,7 +222,7 @@ relational tables, ensuring the final subset is self-consistent.
 - Replaced "-" with "_" in tibbles column names (#111)
 - Renamed "primary_key" to "drugbank_id" in parsed drugs "general_information" tibble (#111)
 - Replaced "parent_key" keywords in different tibbles column names with original parent name (#111) 
-- Updated Vignette to use interactive [canvasXpress](https://canvasxpress.org) package plots
+- Updated Vignette to use interactive [canvasXpress](https://www.canvasxpress.org/) package plots
 
 ----
 

@@ -116,11 +116,37 @@ cat(strwrap(hgnc_metadata$attribution), sep = "\n")
 hgnc_metadata$files[[1]]
 ```
 
+## New in 2.4.0
+
+dbparser 2.4.0 adds two parsers:
+
+- `parseOpenTargets()` reads the [Open Targets Platform](https://platform.opentargets.org/)
+  datasets (parquet files). Fields that hold a list of values become their
+  own tables, linked back to their record.
+- `parseChEMBL()` reads a [ChEMBL](https://www.ebi.ac.uk/chembl/) SQLite
+  database: molecules and their parent and salt forms, mechanisms, targets
+  and their protein classes, and drug warnings.
+
+Both read files you have downloaded; they need extra packages (`arrow` and
+`tidyr` for Open Targets, `DBI` and `RSQLite` for ChEMBL):
+
+```{r, eval = FALSE}
+ot     <- parseOpenTargets("path/to/opentargets/26.12", release = "26.12")
+chembl <- parseChEMBL("path/to/chembl_37.db")
+get_source_metadata(chembl)
+```
+
+Small samples of both are in the `dbparser.data` package, on r-universe.
+The articles on the package website walk through them:
+
+- [Open Targets: drugs, mechanisms, targets and warnings](https://docs.ropensci.org/dbparser/articles/opentargets.html)
+- [ChEMBL: molecules, hierarchy, mechanisms and warnings](https://docs.ropensci.org/dbparser/articles/chembl.html)
+
 ## More
 
 The other parsers follow the same pattern: `parseOnSIDES()`,
-`parseTWOSIDES()`, `parseHPO()`, `parseHealthCanadaDPD()` and
-`parseOpenFDA()`. The worked
+`parseTWOSIDES()`, `parseHPO()`, `parseHealthCanadaDPD()`,
+`parseOpenFDA()`, `parseOpenTargets()` and `parseChEMBL()`. The worked
 examples with charts are on the package website:
 
 - [Unlocking DrugBank: parsing and visualizing mechanistic data](https://docs.ropensci.org/dbparser/articles/dbparser.html)
