@@ -39,17 +39,17 @@ Useful links:
 
 - <https://github.com/ropensci/dbparser>
 
-- <https://interstellar-egypt.com>
+- <https://interstellar-sci.com>
 
 - Report bugs at <https://github.com/ropensci/dbparser/issues>
 
 ## Author
 
-**Maintainer**: Mohammed Ali <mohammed.ali@interstellar-egypt.com>
+**Maintainer**: Mohammed Ali <mohammed.ali@interstellar-sci.com>
 
 Authors:
 
-- Mohammed Ali <mohammed.ali@interstellar-egypt.com>
+- Mohammed Ali <mohammed.ali@interstellar-sci.com>
 
 - Ali Ezzat <ali_ezzat85@yahoo.com>
 
@@ -60,4 +60,4 @@ Other contributors:
 - Emma Mendelsohn \[reviewer\]
 
 - Interstellar (Interstellar for Consultation Services, URL:
-  https://interstellar-egypt.com) \[copyright holder, funder\]
+  https://interstellar-sci.com) \[copyright holder, funder\]

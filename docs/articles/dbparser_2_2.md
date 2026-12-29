@@ -34,15 +34,13 @@ One of our main design goals was usability. The new merge functions are
 can now build a massive, multi-domain pharmacovigilance dataset in three
 lines of R code:
 
-``` r
-
-library(dbparser)
-library(dplyr)
-
-final_db <- parseDrugBank("data/drugbank.xml") %>%
-  merge_drugbank_onsides(parseOnSIDES("data/onsides/")) %>%
-  merge_drugbank_twosides(parseTWOSIDES("data/twosides.csv.gz"))
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dbparser`](https://docs.ropensci.org/dbparser/)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+\
+`final_db`` ``<-`` `[`parseDrugBank`](https://docs.ropensci.org/dbparser/reference/parseDrugBank.md)`(``"data/drugbank.xml"``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`merge_drugbank_onsides`](https://docs.ropensci.org/dbparser/reference/merge_drugbank_onsides.md)`(`[`parseOnSIDES`](https://docs.ropensci.org/dbparser/reference/parseOnSIDES.md)`(``"data/onsides/"``)``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`  `[`merge_drugbank_twosides`](https://docs.ropensci.org/dbparser/reference/merge_drugbank_twosides.md)`(`[`parseTWOSIDES`](https://docs.ropensci.org/dbparser/reference/parseTWOSIDES.md)`(``"data/twosides.csv.gz"``)``)`
 
 The result is a unified `dvobject` (DrugVerse Object) that contains
 mechanistic data, label data, and interaction data, all enriched with
@@ -74,10 +72,8 @@ arise when these two drugs are prescribed together.
 the latest features immediately, in case it is not available on CRAN
 yet.
 
-``` r
-
-devtools::install_github("ropensci/dbparser")
-```
+\
+`devtools``::`[`install_github`](https://devtools.r-lib.org/reference/install-deprecated.html)`(``"ropensci/dbparser"``)`
 
 We look forward to seeing what the community builds with these new
 capabilities!
