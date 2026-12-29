@@ -11,6 +11,13 @@
 *   Sample data for both sources is in the new `dbparser.data` package,
     installed from https://interstellar-sci.r-universe.dev.
 
+## DOCUMENTATION
+
+*   New articles on the package website for Open Targets and ChEMBL, and a
+    "New in 2.4.0" section in the Getting started vignette.
+*   The README's commercial section is now "Support and services", placed
+    last, and lists Open Targets and ChEMBL among the parsers.
+
 ## OTHER CHANGES
 
 *   Package checks now run on Linux, macOS and Windows.
