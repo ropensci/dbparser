@@ -18,11 +18,13 @@ targets_polypep_ex_ident()
 transporters_polypep_ex_ident()
 }
 \value{
-a tibble with 3 variables:
+a tibble with 4 variables:
 \describe{
   \item{resource}{Name of the source database.}
   \item{identifier}{Identifier for this drug in the given resource.}
-  \item{parent_key}{polypeptide id}
+  \item{polypeptide_id}{polypeptide id}
+  \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+  parent carrier, enzyme, target or transporter}
 }
 }
 \description{

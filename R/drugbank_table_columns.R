@@ -28,10 +28,10 @@ drugbank_cett_columns <- function(cett_type) {
       "organism_ncbi_taxonomy_id", "amino_acid_sequence",
       "amino_acid_format", "gene_sequence", "gene_format", id,
       "drugbank_id"),
-    c("resource", "identifier", id),
-    c("synonym", id),
-    c("identifier", "name", id),
-    c("category", "description", id)
+    c("resource", "identifier", "polypeptide_id", id),
+    c("synonym", "polypeptide_id", id),
+    c("identifier", "name", "polypeptide_id", id),
+    c("category", "description", "polypeptide_id", id)
   )
   names(columns) <- paste0(cett_type,
                            c("", "_actions", "_polypeptides",

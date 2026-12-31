@@ -17,10 +17,12 @@ targets_polypeptides_syn()
 transporters_polypeptides_syn()
 }
 \value{
-a tibble with 2 variables:
+a tibble with 3 variables:
 \describe{
   \item{synonym}{}
-  \item{parent_key}{polypeptide id}
+  \item{polypeptide_id}{polypeptide id}
+  \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+  parent carrier, enzyme, target or transporter}
 }
 }
 \description{

@@ -309,7 +309,7 @@ test_that(
     expect_equal(names(carriers$actions),
                  c("action", "carrier_id", "drugbank_id"))
     expect_equal(names(carriers$polypeptides$synonyms),
-                 c("synonym", "carrier_id"))
+                 c("synonym", "polypeptide_id", "carrier_id"))
     expect_equal(ncol(carriers$polypeptides$general_information), 21)
   }
 )

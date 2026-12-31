@@ -17,11 +17,13 @@ targets_polypeptides_pfams()
 transporters_polypeptides_pfams()
 }
 \value{
-a tibble with 3 variables:
+a tibble with 4 variables:
 \describe{
   \item{name}{The sequence of the associated gene.}
   \item{identifier}{}
-  \item{parent_key}{polypeptide id}
+  \item{polypeptide_id}{polypeptide id}
+  \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+  parent carrier, enzyme, target or transporter}
 }
 }
 \description{

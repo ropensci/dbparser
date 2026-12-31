@@ -468,20 +468,23 @@
       #   gene_format <chr>, carrier_id <chr>, drugbank_id <chr>
       
       $cett$carriers$polypeptides$external_identy
-      # A tibble: 0 × 3
-      # ℹ 3 variables: resource <chr>, identifier <chr>, carrier_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: resource <chr>, identifier <chr>, polypeptide_id <chr>,
+      #   carrier_id <chr>
       
       $cett$carriers$polypeptides$synonyms
-      # A tibble: 0 × 2
-      # ℹ 2 variables: synonym <chr>, carrier_id <chr>
+      # A tibble: 0 × 3
+      # ℹ 3 variables: synonym <chr>, polypeptide_id <chr>, carrier_id <chr>
       
       $cett$carriers$polypeptides$pfams
-      # A tibble: 0 × 3
-      # ℹ 3 variables: identifier <chr>, name <chr>, carrier_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: identifier <chr>, name <chr>, polypeptide_id <chr>,
+      #   carrier_id <chr>
       
       $cett$carriers$polypeptides$go
-      # A tibble: 0 × 3
-      # ℹ 3 variables: category <chr>, description <chr>, carrier_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: category <chr>, description <chr>, polypeptide_id <chr>,
+      #   carrier_id <chr>
       
       
       
@@ -512,44 +515,44 @@
       #   gene_format <chr>, enzyme_id <chr>, drugbank_id <chr>
       
       $cett$enzymes$polypeptides$external_identy
-      # A tibble: 7 × 3
-        resource                                identifier enzyme_id
-        <chr>                                   <chr>      <chr>    
-      1 HUGO Gene Nomenclature Committee (HGNC) HGNC:7218  BE0001075
-      2 GenAtlas                                MPO        BE0001075
-      3 GenBank Gene Database                   J02694     BE0001075
-      4 GenBank Protein Database                189040     BE0001075
-      5 Guide to Pharmacology                   2789       BE0001075
-      6 UniProtKB                               P05164     BE0001075
-      7 UniProt Accession                       PERM_HUMAN BE0001075
+      # A tibble: 7 × 4
+        resource                                identifier polypeptide_id enzyme_id
+        <chr>                                   <chr>      <chr>          <chr>    
+      1 HUGO Gene Nomenclature Committee (HGNC) HGNC:7218  P05164         BE0001075
+      2 GenAtlas                                MPO        P05164         BE0001075
+      3 GenBank Gene Database                   J02694     P05164         BE0001075
+      4 GenBank Protein Database                189040     P05164         BE0001075
+      5 Guide to Pharmacology                   2789       P05164         BE0001075
+      6 UniProtKB                               P05164     P05164         BE0001075
+      7 UniProt Accession                       PERM_HUMAN P05164         BE0001075
       
       $cett$enzymes$polypeptides$synonyms
-      # A tibble: 2 × 2
-        synonym  enzyme_id
-        <chr>    <chr>    
-      1 1.11.2.2 BE0001075
-      2 MPO      BE0001075
+      # A tibble: 2 × 3
+        synonym  polypeptide_id enzyme_id
+        <chr>    <chr>          <chr>    
+      1 1.11.2.2 P05164         BE0001075
+      2 MPO      P05164         BE0001075
       
       $cett$enzymes$polypeptides$pfams
-      # A tibble: 1 × 3
-        identifier name          enzyme_id
-        <chr>      <chr>         <chr>    
-      1 PF03098    An_peroxidase BE0001075
+      # A tibble: 1 × 4
+        identifier name          polypeptide_id enzyme_id
+        <chr>      <chr>         <chr>          <chr>    
+      1 PF03098    An_peroxidase P05164         BE0001075
       
       $cett$enzymes$polypeptides$go
-      # A tibble: 24 × 3
-         category  description           enzyme_id
-         <chr>     <chr>                 <chr>    
-       1 component azurophil granule     BE0001075
-       2 component extracellular exosome BE0001075
-       3 component extracellular space   BE0001075
-       4 component lysosome              BE0001075
-       5 component mitochondrion         BE0001075
-       6 component nucleus               BE0001075
-       7 component secretory granule     BE0001075
-       8 function  chromatin binding     BE0001075
-       9 function  heme binding          BE0001075
-      10 function  heparin binding       BE0001075
+      # A tibble: 24 × 4
+         category  description           polypeptide_id enzyme_id
+         <chr>     <chr>                 <chr>          <chr>    
+       1 component azurophil granule     P05164         BE0001075
+       2 component extracellular exosome P05164         BE0001075
+       3 component extracellular space   P05164         BE0001075
+       4 component lysosome              P05164         BE0001075
+       5 component mitochondrion         P05164         BE0001075
+       6 component nucleus               P05164         BE0001075
+       7 component secretory granule     P05164         BE0001075
+       8 function  chromatin binding     P05164         BE0001075
+       9 function  heme binding          P05164         BE0001075
+      10 function  heparin binding       P05164         BE0001075
       # ℹ 14 more rows
       
       
@@ -580,47 +583,47 @@
       #   gene_format <chr>, target_id <chr>, drugbank_id <chr>
       
       $cett$targets$polypeptides$external_identy
-      # A tibble: 7 × 3
-        resource                                identifier target_id
-        <chr>                                   <chr>      <chr>    
-      1 HUGO Gene Nomenclature Committee (HGNC) HGNC:3535  BE0000048
-      2 GenAtlas                                F2         BE0000048
-      3 GenBank Gene Database                   M17262     BE0000048
-      4 GenBank Protein Database                339641     BE0000048
-      5 Guide to Pharmacology                   2362       BE0000048
-      6 UniProtKB                               P00734     BE0000048
-      7 UniProt Accession                       THRB_HUMAN BE0000048
+      # A tibble: 7 × 4
+        resource                                identifier polypeptide_id target_id
+        <chr>                                   <chr>      <chr>          <chr>    
+      1 HUGO Gene Nomenclature Committee (HGNC) HGNC:3535  P00734         BE0000048
+      2 GenAtlas                                F2         P00734         BE0000048
+      3 GenBank Gene Database                   M17262     P00734         BE0000048
+      4 GenBank Protein Database                339641     P00734         BE0000048
+      5 Guide to Pharmacology                   2362       P00734         BE0000048
+      6 UniProtKB                               P00734     P00734         BE0000048
+      7 UniProt Accession                       THRB_HUMAN P00734         BE0000048
       
       $cett$targets$polypeptides$synonyms
-      # A tibble: 2 × 2
-        synonym               target_id
-        <chr>                 <chr>    
-      1 3.4.21.5              BE0000048
-      2 Coagulation factor II BE0000048
+      # A tibble: 2 × 3
+        synonym               polypeptide_id target_id
+        <chr>                 <chr>          <chr>    
+      1 3.4.21.5              P00734         BE0000048
+      2 Coagulation factor II P00734         BE0000048
       
       $cett$targets$polypeptides$pfams
-      # A tibble: 4 × 3
-        identifier name           target_id
-        <chr>      <chr>          <chr>    
-      1 PF00594    Gla            BE0000048
-      2 PF00051    Kringle        BE0000048
-      3 PF00089    Trypsin        BE0000048
-      4 PF09396    Thrombin_light BE0000048
+      # A tibble: 4 × 4
+        identifier name           polypeptide_id target_id
+        <chr>      <chr>          <chr>          <chr>    
+      1 PF00594    Gla            P00734         BE0000048
+      2 PF00051    Kringle        P00734         BE0000048
+      3 PF00089    Trypsin        P00734         BE0000048
+      4 PF09396    Thrombin_light P00734         BE0000048
       
       $cett$targets$polypeptides$go
-      # A tibble: 46 × 3
-         category  description                 target_id
-         <chr>     <chr>                       <chr>    
-       1 component blood microparticle         BE0000048
-       2 component cytosol                     BE0000048
-       3 component endoplasmic reticulum lumen BE0000048
-       4 component extracellular exosome       BE0000048
-       5 component extracellular matrix        BE0000048
-       6 component extracellular region        BE0000048
-       7 component extracellular space         BE0000048
-       8 component Golgi lumen                 BE0000048
-       9 component plasma membrane             BE0000048
-      10 function  calcium ion binding         BE0000048
+      # A tibble: 46 × 4
+         category  description                 polypeptide_id target_id
+         <chr>     <chr>                       <chr>          <chr>    
+       1 component blood microparticle         P00734         BE0000048
+       2 component cytosol                     P00734         BE0000048
+       3 component endoplasmic reticulum lumen P00734         BE0000048
+       4 component extracellular exosome       P00734         BE0000048
+       5 component extracellular matrix        P00734         BE0000048
+       6 component extracellular region        P00734         BE0000048
+       7 component extracellular space         P00734         BE0000048
+       8 component Golgi lumen                 P00734         BE0000048
+       9 component plasma membrane             P00734         BE0000048
+      10 function  calcium ion binding         P00734         BE0000048
       # ℹ 36 more rows
       
       
@@ -647,20 +650,23 @@
       #   gene_format <chr>, transporter_id <chr>, drugbank_id <chr>
       
       $cett$transporters$polypeptides$external_identy
-      # A tibble: 0 × 3
-      # ℹ 3 variables: resource <chr>, identifier <chr>, transporter_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: resource <chr>, identifier <chr>, polypeptide_id <chr>,
+      #   transporter_id <chr>
       
       $cett$transporters$polypeptides$synonyms
-      # A tibble: 0 × 2
-      # ℹ 2 variables: synonym <chr>, transporter_id <chr>
+      # A tibble: 0 × 3
+      # ℹ 3 variables: synonym <chr>, polypeptide_id <chr>, transporter_id <chr>
       
       $cett$transporters$polypeptides$pfams
-      # A tibble: 0 × 3
-      # ℹ 3 variables: identifier <chr>, name <chr>, transporter_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: identifier <chr>, name <chr>, polypeptide_id <chr>,
+      #   transporter_id <chr>
       
       $cett$transporters$polypeptides$go
-      # A tibble: 0 × 3
-      # ℹ 3 variables: category <chr>, description <chr>, transporter_id <chr>
+      # A tibble: 0 × 4
+      # ℹ 4 variables: category <chr>, description <chr>, polypeptide_id <chr>,
+      #   transporter_id <chr>
       
       
       

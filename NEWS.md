@@ -11,6 +11,20 @@
 *   Sample data for both sources is in the new `dbparser.data` package,
     installed from https://interstellar-sci.r-universe.dev.
 
+## BUG FIXES
+
+*   The CETT polypeptide tables (targets, enzymes, carriers and transporters)
+    now hold every polypeptide of a target, enzyme, carrier or transporter.
+    Earlier versions returned only the first one, so a protein complex
+    lost all its other proteins, thanks to @r3l1c7 for the report and the 
+    reproducible tests (#188). Re-parse your DrugBank file to get
+    the missing rows. Row counts in these tables are higher than before.
+    Thanks to @r3l1c7 for the report and the reproducible tests (#188).
+*   The polypeptide external identifiers, synonyms, Pfams and GO tables
+    have a new `polypeptide_id` column. With the parent ID column
+    (`target_id`, `enzyme_id`, `carrier_id` or `transporter_id`) it says
+    which polypeptide each row belongs to.
+
 ## DOCUMENTATION
 
 *   New articles on the package website for Open Targets and ChEMBL, and a

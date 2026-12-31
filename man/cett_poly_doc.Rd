@@ -17,9 +17,9 @@ targets_polypeptides()
 transporters_polypeptides()
 }
 \value{
-a tibble with 20 variables:
+a tibble with 21 variables:
 \describe{
-  \item{id}{\href{https://www.uniprot.org/}{Universal Protein Resource
+  \item{polypeptide_id}{\href{https://www.uniprot.org/}{Universal Protein Resource
   (UniProt) identifier}}
   \item{source}{Specifies whether the identified polypeptide ID is
   associated with any of the following UniProt knowledge bases:
@@ -49,11 +49,15 @@ a tibble with 20 variables:
   \item{amino_acid_format}{}
   \item{gene_sequence}{The sequence of the associated gene.}
   \item{gene_format}{}
-  \item{parent_key}{carrier/ target/ enzyme/ transporter id}
+  \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+  parent carrier, enzyme, target or transporter}
+  \item{drugbank_id}{drugbank id}
 }
 }
 \description{
 Extract descriptions of identified polypeptide targets, enzymes, carriers,
- or transporters.
+ or transporters. Every polypeptide of a parent is returned, whether it is
+ a direct child or inside a `<polypeptides>` wrapper; a row is keyed by
+ `polypeptide_id` together with the parent ID.
 }
 \keyword{internal}
