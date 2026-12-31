@@ -7,14 +7,20 @@
 drug_reactions_enzymes()
 }
 \value{
-a tibble with 3 variables:
+a tibble with 7 variables:
 \describe{
-  \item{name}{}
-  \item{uniprot-id}{}
-  \item{parent_id}{drugbank id}
+  \item{enzyme_id}{DrugBank ID of the enzyme}
+  \item{name}{enzyme name}
+  \item{uniprot_id}{UniProt ID of the enzyme}
+  \item{sequence}{sequence number of the reaction}
+  \item{left_drugbank_id}{substrate of the reaction}
+  \item{right_drugbank_id}{product of the reaction}
+  \item{drugbank_id}{drugbank id of the drug holding the reaction}
 }
 }
 \description{
-Enzymes involved in metabolizing this drug
+Enzymes involved in metabolizing this drug. Each row is keyed to its
+reaction in `reactions$general_information` by `drugbank_id`, `sequence`,
+`left_drugbank_id` and `right_drugbank_id`.
 }
 \keyword{internal}

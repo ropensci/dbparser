@@ -18,11 +18,13 @@ targets_polypeptides_go()
 transporters_polypeptides_go()
 }
 \value{
-a tibble with 3 variables:
+a tibble with 4 variables:
 \describe{
   \item{category}{}
   \item{description}{}
-  \item{parent_key}{polypeptide id}
+  \item{polypeptide_id}{polypeptide id}
+  \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+  parent carrier, enzyme, target or transporter}
 }
 }
 \description{

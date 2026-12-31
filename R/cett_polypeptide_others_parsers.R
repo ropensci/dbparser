@@ -4,33 +4,69 @@ CETTPolyOtherParser <-
     inherit = AbstractParser,
     private = list(
       parse_record = function() {
-        drugs     <-  xmlChildren(pkg_env$root)
-        pb        <- progress_bar$new(total = xmlSize(drugs))
-        cett_type <- strsplit(private$tibble_name, "_")[[1]][1]
+        drugs        <- xmlChildren(pkg_env$root)
+        pb           <- progress_bar$new(total = xmlSize(drugs))
+        cett_type    <- strsplit(private$tibble_name, "_")[[1]][1]
+        parent_names <- cett_parent_names(cett_type)
 
-        parsed_table <- map_df(drugs,
-               ~ private$org(., cett_type, pb)) %>%
+        map_df(drugs, ~ private$org(., cett_type, parent_names, pb)) %>%
           unique()
-
-        if (NROW(parsed_table) > 0) {
-          parent_id_name <- paste0(substr(x     = cett_type,
-                                          start = 1,
-                                          stop  = nchar(cett_type)-1),
-                                   "_id")
-          parsed_table <- parsed_table %>%
-            rename(!!parent_id_name := parent_key)
-        }
-
       },
-      org = function(rec, cett_type, pb) {
+      org = function(rec, cett_type, parent_names, pb) {
         pb$tick()
+        drugbank_id <- xmlValue(rec['drugbank-id'][[1]])
         map_df(
           xmlChildren(rec[[cett_type]]),
-          ~ drug_sub_df(., "polypeptide", private$object_node, "id")
+          ~ private$parent_rec(., drugbank_id, parent_names)
         )
+      },
+      parent_rec = function(r, drugbank_id, parent_names) {
+        parent_id <- xmlValue(r[["id"]])
+        parsed    <- map_df(
+          cett_polypeptide_nodes(r, drugbank_id, parent_names[["label"]]),
+          ~ private$polypeptide_rec(.)
+        )
+        if (NROW(parsed) > 0) {
+          parsed[[parent_names[["id_col"]]]] <- parent_id
+        }
+        parsed
+      },
+      polypeptide_rec = function(p) {
+        parsed <- NULL
+        node   <- p[[private$object_node]]
+        if (!is.null(node) && (xmlSize(node) > 0)) {
+          parsed <- xmlToDataFrame(node, stringsAsFactors = FALSE)
+          if (NROW(parsed) > 0) {
+            polypeptide_id        <- xmlGetAttr(p, name = "id")
+            parsed$polypeptide_id <- if (is.null(polypeptide_id)) {
+              NA_character_
+            } else {
+              polypeptide_id
+            }
+          } else {
+            parsed <- NULL
+          }
+        }
+        parsed
       }
     )
   )
+
+#' Rename the synonym column of a CETT polypeptide synonyms table
+#'
+#' `xmlToDataFrame()` names the synonym text column `text`.
+#'
+#' @param syn the parsed synonyms tibble
+#'
+#' @return `syn` with `text` renamed to `synonym`
+#' @keywords internal
+#' @noRd
+rename_polypeptide_synonym <- function(syn) {
+  if ("text" %in% names(syn)) {
+    names(syn)[names(syn) == "text"] <- "synonym"
+  }
+  syn
+}
 
 #' Carriers/ Enzymes/ Targets/ Transporters Polypeptide PFAMS parsers
 #'
@@ -38,11 +74,13 @@ CETTPolyOtherParser <-
 #'  carriers, or transporters.
 #'
 #'
-#' @return a tibble with 3 variables:
+#' @return a tibble with 4 variables:
 #' \describe{
 #'   \item{name}{The sequence of the associated gene.}
 #'   \item{identifier}{}
-#'   \item{parent_key}{polypeptide id}
+#'   \item{polypeptide_id}{polypeptide id}
+#'   \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+#'   parent carrier, enzyme, target or transporter}
 #' }
 #' @keywords internal
 #' @name cett_poly_pfms_doc
@@ -55,11 +93,13 @@ NULL
 #' targets, enzymes, carriers, or transporters.
 #'
 #'
-#' @return a tibble with 3 variables:
+#' @return a tibble with 4 variables:
 #' \describe{
 #'   \item{resource}{Name of the source database.}
 #'   \item{identifier}{Identifier for this drug in the given resource.}
-#'   \item{parent_key}{polypeptide id}
+#'   \item{polypeptide_id}{polypeptide id}
+#'   \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+#'   parent carrier, enzyme, target or transporter}
 #' }
 #' @keywords internal
 #' @name cett_ex_identity_doc
@@ -72,11 +112,13 @@ NULL
 #'  enzymes, carriers, or transporters.
 #'
 #'
-#' @return a tibble with 3 variables:
+#' @return a tibble with 4 variables:
 #' \describe{
 #'   \item{category}{}
 #'   \item{description}{}
-#'   \item{parent_key}{polypeptide id}
+#'   \item{polypeptide_id}{polypeptide id}
+#'   \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+#'   parent carrier, enzyme, target or transporter}
 #' }
 #' @keywords internal
 #' @name cett_go_doc
@@ -88,10 +130,12 @@ NULL
 #'  enzymes, carriers, or transporters.
 #'
 #'
-#' @return a tibble with 2 variables:
+#' @return a tibble with 3 variables:
 #' \describe{
 #'   \item{synonym}{}
-#'   \item{parent_key}{polypeptide id}
+#'   \item{polypeptide_id}{polypeptide id}
+#'   \item{carrier_id/ enzyme_id/ target_id/ transporter_id}{ID of the
+#'   parent carrier, enzyme, target or transporter}
 #' }
 #' @keywords internal
 #' @name cett_poly_syn_doc
@@ -201,11 +245,7 @@ carriers_polypeptides_syn <- function() {
       "synonyms"
     )$parse()
 
-    if (NROW(syn) > 0) {
-      colnames(syn) <- c("synonym", "carrier_id")
-    }
-
-    syn
+    rename_polypeptide_synonym(syn)
   }
 
 #' @rdname cett_poly_syn_doc
@@ -215,11 +255,7 @@ enzymes_polypeptides_syn <- function() {
       "synonyms"
     )$parse()
 
-    if (NROW(syn) > 0) {
-      colnames(syn) <- c("synonym", "enzyme_id")
-    }
-
-    syn
+    rename_polypeptide_synonym(syn)
   }
 
 #' @rdname cett_poly_syn_doc
@@ -229,11 +265,7 @@ targets_polypeptides_syn <- function() {
       "synonyms"
     )$parse()
 
-    if (NROW(syn) > 0) {
-      colnames(syn) <- c("synonym", "target_id")
-    }
-
-    syn
+    rename_polypeptide_synonym(syn)
   }
 
 #' @rdname cett_poly_syn_doc
@@ -243,9 +275,5 @@ transporters_polypeptides_syn <- function() {
       "synonyms"
     )$parse()
 
-    if (NROW(syn) > 0) {
-      colnames(syn) <- c("synonym", "transporter_id")
-    }
-
-    syn
+    rename_polypeptide_synonym(syn)
   }

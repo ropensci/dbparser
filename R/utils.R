@@ -49,6 +49,35 @@ subset_cett_component <- function(component, component_name, drug_ids) {
 }
 
 
+#' Subset a nested list of drug tables by DrugBank IDs
+#'
+#' Filters every table of a nested `drugs` list (for example
+#' `drugs$reactions`) that has a `drugbank_id` column.
+#'
+#' @param tables named list of tibbles
+#' @param drug_ids DrugBank IDs to keep
+#'
+#' @return the list holding only the filtered tables with rows left; an empty
+#'  list when none has
+#' @noRd
+#' @keywords internal
+subset_nested_drug_list <- function(tables, drug_ids) {
+  filtered <- list()
+  for (name in names(tables)) {
+    tbl <- tables[[name]]
+    if (is.data.frame(tbl) && ("drugbank_id" %in% names(tbl))) {
+      tbl <- tbl %>%
+        dplyr::filter(.data$drugbank_id %in% drug_ids)
+      if (NROW(tbl) > 0) {
+        filtered[[name]] <- tbl
+      }
+    }
+  }
+
+  filtered
+}
+
+
 #' Subset a DrugBank dvobject by a vector of DrugBank IDs
 #'
 #' @details
@@ -92,6 +121,12 @@ subset_drugbank_dvobject <- function(dvobject, drug_ids) {
             dplyr::filter(.data$drugbank_id %in% drug_ids)
           if (NROW(filtered_subtable) > 0) {
             new_dvobject$drugs[[name]] <- filtered_subtable
+          }
+        } else if (is.list(sub_table) && !is.data.frame(sub_table)) {
+          # nested lists such as `reactions`
+          filtered_list <- subset_nested_drug_list(sub_table, drug_ids)
+          if (length(filtered_list) > 0) {
+            new_dvobject$drugs[[name]] <- filtered_list
           }
         }
       }

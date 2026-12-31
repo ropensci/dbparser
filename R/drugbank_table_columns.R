@@ -28,10 +28,10 @@ drugbank_cett_columns <- function(cett_type) {
       "organism_ncbi_taxonomy_id", "amino_acid_sequence",
       "amino_acid_format", "gene_sequence", "gene_format", id,
       "drugbank_id"),
-    c("resource", "identifier", id),
-    c("synonym", id),
-    c("identifier", "name", id),
-    c("category", "description", id)
+    c("resource", "identifier", "polypeptide_id", id),
+    c("synonym", "polypeptide_id", id),
+    c("identifier", "name", "polypeptide_id", id),
+    c("category", "description", "polypeptide_id", id)
   )
   names(columns) <- paste0(cett_type,
                            c("", "_actions", "_polypeptides",
@@ -98,7 +98,9 @@ drugbank_table_columns <- function() {
       drug_reactions = c("sequence", "left_drugbank_id", "left_drugbank_name",
                          "right_drugbank_id", "right_drugbank_name",
                          "drugbank_id"),
-      drug_reactions_enzymes = c("enzyme_id", "name", "uniprot_id"),
+      drug_reactions_enzymes = c("enzyme_id", "name", "uniprot_id",
+                                 "sequence", "left_drugbank_id",
+                                 "right_drugbank_id", "drugbank_id"),
       drug_snp_effects = c(snp, "defining_change", "description",
                            "pubmed_id", "drugbank_id"),
       snp_adverse_reactions = c(snp, "adverse_reaction", "description",
