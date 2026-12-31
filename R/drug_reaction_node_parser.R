@@ -38,10 +38,26 @@ ReactionsEnzymesParser <- R6::R6Class(
     },
     get_reactions_enzymes_df = function(rec, pb) {
       pb$tick()
+      drug_key <- xmlValue(rec[["drugbank-id"]])
       map_df(
         xmlChildren(rec[["reactions"]]),
-        ~ drug_sub_df(., "enzymes", id = NULL)
+        ~ private$get_reaction_enzymes(., drug_key)
       )
+    },
+    get_reaction_enzymes = function(r, drug_key) {
+      enzymes <- NULL
+      if (xmlSize(r[["enzymes"]]) > 0) {
+        enzymes <- xmlToDataFrame(r[["enzymes"]], stringsAsFactors = FALSE)
+        # an enzyme's own drugbank-id is its enzyme ID
+        names(enzymes)[names(enzymes) == "drugbank-id"] <- "enzyme_id"
+        enzymes$sequence          <- xmlValue(r[["sequence"]])
+        enzymes$left_drugbank_id  <-
+          xmlValue(r[["left-element"]][["drugbank-id"]])
+        enzymes$right_drugbank_id <-
+          xmlValue(r[["right-element"]][["drugbank-id"]])
+        enzymes$drugbank_id       <- drug_key
+      }
+      enzymes
     }
   )
 )
@@ -72,21 +88,21 @@ drug_reactions <- function() {
 
 #' Drug Reactions Enzymes Parsers
 #'
-#' Enzymes involved in metabolizing this drug
+#' Enzymes involved in metabolizing this drug. Each row is keyed to its
+#' reaction in `reactions$general_information` by `drugbank_id`, `sequence`,
+#' `left_drugbank_id` and `right_drugbank_id`.
 #'
-#' @return a tibble with 3 variables:
+#' @return a tibble with 7 variables:
 #' \describe{
-#'   \item{name}{}
-#'   \item{uniprot-id}{}
-#'   \item{parent_id}{drugbank id}
+#'   \item{enzyme_id}{DrugBank ID of the enzyme}
+#'   \item{name}{enzyme name}
+#'   \item{uniprot_id}{UniProt ID of the enzyme}
+#'   \item{sequence}{sequence number of the reaction}
+#'   \item{left_drugbank_id}{substrate of the reaction}
+#'   \item{right_drugbank_id}{product of the reaction}
+#'   \item{drugbank_id}{drugbank id of the drug holding the reaction}
 #' }
 #' @keywords internal
 drug_reactions_enzymes <- function() {
-  enzyme <- ReactionsEnzymesParser$new("drug_reactions_enzymes")$parse()
-
-  if ("drugbank_id" %in% names(enzyme)) {
-    enzyme <- rename(enzyme, enzyme_id = "drugbank_id")
-  }
-
-  enzyme
+  ReactionsEnzymesParser$new("drug_reactions_enzymes")$parse()
 }

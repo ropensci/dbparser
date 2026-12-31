@@ -24,6 +24,14 @@
     have a new `polypeptide_id` column. With the parent ID column
     (`target_id`, `enzyme_id`, `carrier_id` or `transporter_id`) it says
     which polypeptide each row belongs to.
+*   The drug reaction enzymes table (`drugs$reactions$reactions_enzymes`) has
+    new `sequence`, `left_drugbank_id`, `right_drugbank_id` and
+    `drugbank_id` columns, which link each enzyme to its drug and to its
+    reaction in `drugs$reactions$general_information`. Earlier versions gave
+    no such link; re-parse your DrugBank file to get it. Thanks to @r3l1c7
+    for the report and the reproducible tests (#188).
+*   `subset_drugbank_dvobject()` now keeps nested drug lists such as
+    `drugs$reactions`, filtered by `drugbank_id`; they were dropped before.
 
 ## DOCUMENTATION
 

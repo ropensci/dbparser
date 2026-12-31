@@ -256,8 +256,9 @@
       #   right_drugbank_name <chr>, drugbank_id <chr>
       
       $drugs$reactions$reactions_enzymes
-      # A tibble: 0 × 3
-      # ℹ 3 variables: enzyme_id <chr>, name <chr>, uniprot_id <chr>
+      # A tibble: 0 × 7
+      # ℹ 7 variables: enzyme_id <chr>, name <chr>, uniprot_id <chr>, sequence <chr>,
+      #   left_drugbank_id <chr>, right_drugbank_id <chr>, drugbank_id <chr>
       
       
       $drugs$snp_effects

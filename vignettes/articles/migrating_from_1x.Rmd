@@ -174,7 +174,7 @@ hyphenated element names and a `parent_key` column; the 2.x columns are:
 
 | 1.x function | 2.x table | 2.x columns |
 |---|---|---|
-| `drug_reactions_enzymes()` | `drugs$reactions$reactions_enzymes` | `enzyme_id`, `name`, `uniprot_id` |
+| `drug_reactions_enzymes()` | `drugs$reactions$reactions_enzymes` | `enzyme_id`, `name`, `uniprot_id`, `sequence`, `left_drugbank_id`, `right_drugbank_id`, `drugbank_id` |
 | `drug_snp_effects()` | `drugs$snp_effects` | `protein_name`, `gene_symbol`, `uniprot_id`, `rs_id`, `allele`, `defining_change`, `description`, `pubmed_id`, `drugbank_id` |
 | `drug_snp_adverse_reactions()` | `drugs$snp_adverse_reactions` | `protein_name`, `gene_symbol`, `uniprot_id`, `rs_id`, `allele`, `adverse_reaction`, `description`, `pubmed_id`, `drugbank_id` |
 | `drug_pdb_entries()` | `drugs$pdb_entries` | `pdb_entry`, `drugbank_id` |
